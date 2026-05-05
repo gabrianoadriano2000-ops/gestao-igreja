@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Paróquia · Guadalupe</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paróquia">
+<meta name="theme-color" content="#1c1008">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f5ede0;
+  --bg2:      #fffaf4;
+  --bg3:      #ede3d4;
+  --borda:    rgba(139,90,43,0.18);
+  --ouro:     #8b5a2b;
+  --ouro2:    #6b3f1a;
+  --ouro3:    rgba(139,90,43,0.10);
+  --branco:   #3b2410;
+  --cinza:    rgba(59,36,16,0.5);
+  --vermelho: #b03a2e;
+  --verde:    #2e7d52;
+  --azul:     #1a4a7a;
+  --roxo:     #6b3fa0;
+  --laranja:  #b5621e;
+  --sombra:   0 8px 32px rgba(139,90,43,0.13);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--branco);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Fundo decorativo */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(139,90,43,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 85% 75%, rgba(181,98,30,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ── LAYOUT ── */
+.app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: linear-gradient(180deg, #4a2c0e 0%, #2e1a08 100%);
+  border-right: 1px solid rgba(139,90,43,0.3);
+  position: fixed; top: 0; left: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  z-index: 100;
+}
+
+.sidebar-top {
+  padding: 28px 20px 22px;
+  border-bottom: 1px solid rgba(245,237,216,0.15);
+  text-align: center;
+}
+
+.sidebar-cruz {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 8px;
+  color: #ffd700;
+  filter: drop-shadow(0 0 12px rgba(255,215,0,0.85)) drop-shadow(0 0 4px rgba(255,180,0,1));
+}
+
+.sidebar-top h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f5dca0;
+  line-height: 1.3;
+}
+
+.sidebar-top p {
+  font-size: 0.65rem;
+  color: rgba(245,220,150,0.55);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+
+.nav-section {
+  font-size: 0.6rem;
+  color: rgba(245,220,150,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 12px 20px 5px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 20px; cursor: pointer;
+  color: rgba(245,237,216,0.6);
+  font-size: 0.84rem; font-weight: 400;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  user-select: none;
+  position: relative;
+}
+
+.nav-item:hover { color: #f5edd8; background: rgba(245,220,150,0.08); }
+.nav-item.active { color: #f5dca0; border-left-color: #c9a050; background: rgba(245,220,150,0.12); font-weight: 600; }
+.nav-item .ni { font-size: 1rem; width: 20px; text-align: center; }
+
+.nav-badge {
+  margin-left: auto;
+  background: #c9a050;
+  color: #2e1a08;
+  font-size: 0.62rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 1px 7px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid rgba(245,220,150,0.12);
+  font-size: 0.65rem;
+  color: rgba(245,220,150,0.25);
+  text-align: center;
+}
+
+/* ── MAIN ── */
+.main { margin-left: 220px; flex: 1; min-height: 100vh; }
+
+.topbar {
+  background: rgba(255,250,244,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borda);
+  padding: 14px 28px;
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(139,90,43,0.08);
+}
+
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+
+.topbar h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ouro2);
+  letter-spacing: 0.01em;
+}
+
+.menu-toggle {
+  display: none; background: none; border: none;
+  color: var(--ouro); font-size: 1.3rem; cursor: pointer;
+}
+
+.topbar-data {
+  font-size: 0.75rem;
+  color: var(--cinza);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ── PAGES ── */
+.page { display: none; padding: 28px; animation: pgIn 0.3s ease; }
+.page.active { display: block; }
+@keyframes pgIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── CARDS RESUMO ── */
+.resumo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.resumo-card {
+  background: var(--bg2);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.resumo-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+
+.resumo-card:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: rgba(201,158,60,0.35); }
+
+.rc-icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+.rc-num  { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ouro2); }
+.rc-label{ font-size: 0.72rem; color: var(--cinza); margin-top: 4px; }
+.rc-sub  { font-size: 0.68rem; color: rgba(201,158,60,0.6); margin-top: 2px; }
+
+/* ── SEÇÃO ── */
+.secao {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ouro);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+  display: flex; align-items: center; gap: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* ── BOTÕES ── */
+.btn-novo {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 20px;
+  background: linear-gradient(135deg, var(--ouro), var(--ouro2));
+  color: var(--bg);
+  border: none; border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 0.84rem;
+  cursor: pointer; transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(201,158,60,0.3);
+}
+
+.btn-novo:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,158,60,0.45); }
+
+.btn-sec {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--cinza);
+  border: 1px solid var(--borda); border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+}
+
+.btn-sec:hover { border-color: var(--ouro); color: var(--ouro); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  width: 100%; max-width: 520px;
+  max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(139,90,43,0.2);
+  animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn { from { opacity:0; transform:scale(0.95) translateY(10px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+.modal-header {
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--borda);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.modal-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600; color: var(--ouro2);
+}
+
+.modal-close {
+  background: none; border: none; color: var(--cinza);
+  font-size: 1.3rem; cursor: pointer; padding: 4px; border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { color: var(--branco); background: rgba(255,255,255,0.1); }
+
+.modal-body { padding: 22px 24px; }
+.modal-footer { padding: 16px 24px; border-top: 1px solid var(--borda); display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── FORM ── */
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.fg label { font-size: 0.73rem; font-weight: 600; color: var(--ouro); text-transform: uppercase; letter-spacing: 0.07em; }
+
+.fg input, .fg select, .fg textarea {
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 9px;
+  padding: 10px 13px;
+  color: var(--branco);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  transition: border-color 0.2s;
+}
+
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  outline: none; border-color: var(--ouro);
+  box-shadow: 0 0 0 3px rgba(139,90,43,0.1);
+}
+
+.fg textarea { resize: vertical; min-height: 70px; }
+.fg select option { background: #fff; color: #3b2410; }
+
+.fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── LISTA ITENS ── */
+.lista { display: flex; flex-direction: column; gap: 10px; }
+
+.item-card {
+  background: var(--bg2);
+  border: 1px solid var(--borda);
+  border-radius: 13px;
+  padding: 15px 18px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.item-card:hover { border-color: rgba(201,158,60,0.3); }
+
+.item-card.concluido { opacity: 0.45; }
+.item-card.concluido .item-titulo { text-decoration: line-through; }
+
+.item-cor {
+  width: 4px; flex-shrink: 0;
+  border-radius: 4px;
+  align-self: stretch;
+  min-height: 40px;
+}
+
+.item-body { flex: 1; min-width: 0; }
+
+.item-titulo {
+  font-weight: 600; font-size: 0.92rem;
+  color: var(--branco); margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+.item-meta {
+  font-size: 0.75rem; color: var(--cinza);
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+}
+
+.item-meta span { display: flex; align-items: center; gap: 4px; }
+
+.item-desc {
+  font-size: 0.8rem; color: rgba(245,237,216,0.55);
+  margin-top: 6px; line-height: 1.5;
+}
+
+.item-acoes {
+  display: flex; gap: 6px; flex-shrink: 0;
+}
+
+.btn-icon {
+  background: none; border: none;
+  color: rgba(59,36,16,0.4); font-size: 0.9rem;
+  cursor: pointer; padding: 5px; border-radius: 7px;
+  transition: all 0.2s;
+}
+
+.btn-icon:hover { color: var(--branco); background: rgba(255,255,255,0.08); }
+.btn-icon.del:hover { color: #ff6b6b; background: rgba(192,57,43,0.15); }
+.btn-icon.done:hover { color: #6bffb8; background: rgba(46,125,82,0.15); }
+
+/* Botões de ação padronizados e realçados */
+.btn-acao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  padding: 7px 13px; border-radius: 8px; border: none;
+  font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+
+.btn-acao-verde {
+  background: rgba(46,125,82,0.15);
+  color: #2e7d52;
+  border: 1.5px solid rgba(46,125,82,0.4);
+}
+.btn-acao-verde:hover { background: #2e7d52; color: white; transform: translateY(-1px); }
+
+.btn-acao-azul {
+  background: rgba(26,74,122,0.12);
+  color: #1a4a7a;
+  border: 1.5px solid rgba(26,74,122,0.35);
+}
+.btn-acao-azul:hover { background: #1a4a7a; color: white; transform: translateY(-1px); }
+
+.btn-acao-vermelho {
+  background: rgba(176,58,46,0.1);
+  color: #b03a2e;
+  border: 1.5px solid rgba(176,58,46,0.35);
+}
+.btn-acao-vermelho:hover { background: #b03a2e; color: white; transform: translateY(-1px); }
+
+.btn-acao-cinza {
+  background: rgba(59,36,16,0.07);
+  color: rgba(59,36,16,0.55);
+  border: 1.5px solid rgba(59,36,16,0.18);
+}
+.btn-acao-cinza:hover { background: rgba(59,36,16,0.15); color: var(--branco); transform: translateY(-1px); }
+
+/* ── TAGS / BADGES ── */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; border-radius: 20px;
+  font-size: 0.69rem; font-weight: 600; letter-spacing: 0.03em;
+}
+
+.tag-urgente   { background: rgba(192,57,43,0.2);  color: #ff8a7a; border: 1px solid rgba(192,57,43,0.3); }
+.tag-normal    { background: rgba(26,74,122,0.2);   color: #7ab3e8; border: 1px solid rgba(26,74,122,0.3); }
+.tag-baixo     { background: rgba(46,125,82,0.2);   color: #7ae8b0; border: 1px solid rgba(46,125,82,0.3); }
+.tag-missa     { background: rgba(92,61,122,0.2);   color: #c4a3e8; border: 1px solid rgba(92,61,122,0.3); }
+.tag-evento    { background: rgba(181,98,30,0.2);   color: #e8b87a; border: 1px solid rgba(181,98,30,0.3); }
+.tag-reuniao   { background: rgba(26,74,122,0.2);   color: #7ab3e8; border: 1px solid rgba(26,74,122,0.3); }
+.tag-feito     { background: rgba(46,125,82,0.18);  color: #6bffb8; border: 1px solid rgba(46,125,82,0.3); }
+.tag-pendente  { background: rgba(181,98,30,0.18);  color: #ffcf7a; border: 1px solid rgba(181,98,30,0.3); }
+
+/* ── FILTROS ── */
+.filtros-bar {
+  display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; align-items: center;
+}
+
+.filtro-btn {
+  padding: 6px 14px; border-radius: 20px;
+  border: 1px solid var(--borda);
+  background: transparent; color: var(--cinza);
+  font-family: 'Outfit', sans-serif; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.filtro-btn.active, .filtro-btn:hover {
+  border-color: var(--ouro); color: var(--ouro);
+  background: rgba(201,158,60,0.1);
+}
+
+/* ── LITURGIA ── */
+.missa-card {
+  background: var(--bg2);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.missa-header {
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--borda);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.missa-header:hover { background: rgba(201,158,60,0.06); }
+
+.missa-data-box {
+  background: var(--ouro3);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.missa-data-box .dia { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--ouro2); line-height: 1; }
+.missa-data-box .mes { font-size: 0.65rem; color: var(--cinza); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.missa-info { flex: 1; }
+.missa-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--branco); margin-bottom: 3px; }
+.missa-info p  { font-size: 0.75rem; color: var(--cinza); }
+
+.missa-body { padding: 16px 18px; }
+
+.funcao-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; border-bottom: 1px solid rgba(201,158,60,0.08);
+}
+.funcao-row:last-child { border-bottom: none; }
+
+.funcao-label {
+  font-size: 0.7rem; font-weight: 600; color: var(--ouro);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  width: 110px; flex-shrink: 0;
+}
+
+.funcao-nomes {
+  flex: 1; display: flex; flex-wrap: wrap; gap: 5px;
+}
+
+.nome-tag {
+  background: var(--bg3); border: 1px solid var(--borda);
+  border-radius: 20px; padding: 3px 10px;
+  font-size: 0.77rem; color: var(--branco);
+  display: flex; align-items: center; gap: 5px;
+}
+
+.nome-tag button {
+  background: none; border: none; color: rgba(245,237,216,0.3);
+  cursor: pointer; font-size: 0.75rem; padding: 0; line-height: 1;
+  transition: color 0.2s;
+}
+
+.nome-tag button:hover { color: #ff6b6b; }
+
+.add-nome-row {
+  display: flex; gap: 8px; margin-top: 8px;
+}
+
+.add-nome-row input {
+  flex: 1; background: #fff; border: 1px solid var(--borda);
+  border-radius: 8px; padding: 7px 11px; color: var(--branco);
+  font-family: 'Outfit', sans-serif; font-size: 0.82rem;
+}
+
+.add-nome-row input:focus { outline: none; border-color: var(--ouro); }
+
+.add-nome-row button {
+  background: var(--ouro3); border: 1px solid var(--ouro);
+  border-radius: 8px; padding: 7px 14px;
+  color: var(--ouro); font-size: 0.8rem; cursor: pointer;
+  transition: all 0.2s; font-family: 'Outfit', sans-serif; font-weight: 600;
+}
+
+.add-nome-row button:hover { background: var(--ouro); color: var(--bg); }
+
+/* ── COMPRAS CHECKBOX ── */
+.compra-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 16px;
+  background: var(--bg2); border: 1px solid var(--borda);
+  border-radius: 11px; cursor: pointer; transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.compra-item:hover { border-color: rgba(201,158,60,0.3); }
+.compra-item.comprado { opacity: 0.4; }
+
+.compra-check {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--borda); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-size: 0.75rem;
+}
+
+.compra-item.comprado .compra-check {
+  background: var(--verde); border-color: var(--verde); color: white;
+}
+
+.compra-nome {
+  flex: 1; font-size: 0.88rem;
+}
+
+.compra-item.comprado .compra-nome { text-decoration: line-through; }
+
+.compra-qtd {
+  font-size: 0.75rem; color: var(--cinza);
+  background: var(--bg3); border-radius: 6px; padding: 2px 8px;
+}
+
+/* ── EMPTY ── */
+.empty {
+  text-align: center; padding: 60px 20px;
+  color: var(--cinza);
+}
+
+.empty .ei { font-size: 2.5rem; margin-bottom: 12px; display: block; opacity: 0.4; }
+.empty p { font-size: 0.88rem; line-height: 1.6; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: #2e1a08; color: #f5dca0;
+  border: 1px solid rgba(201,158,60,0.4); border-radius: 12px;
+  padding: 12px 20px; font-size: 0.85rem; font-weight: 600;
+  box-shadow: 0 8px 30px rgba(139,90,43,0.3);
+  display: none; align-items: center; gap: 8px;
+}
+.toast.show { display: flex; animation: toastIn 0.3s ease; }
+@keyframes toastIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── DIVIDER ── */
+.divider-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .menu-toggle { display: block; }
+  .page { padding: 16px; }
+  .topbar { padding: 12px 16px; }
+  .resumo-grid { grid-template-columns: repeat(3, 1fr); }
+  .fg-row { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .sidebar, .topbar, .menu-toggle, .btn-novo, .btn-sec, .btn-icon, .filtros-bar, .add-nome-row { display: none !important; }
+  .main { margin-left: 0; }
+  .page { display: block !important; }
+  body { background: white; color: black; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <span class="sidebar-cruz">✝</span>
+    <h1>Igreja N. Sra. de<br>Guadalupe</h1>
+    <p>Cachoeiras</p>
+  </div>
+  <div class="nav">
+    <div class="nav-section">Paróquia</div>
+    <div class="nav-item active" onclick="ir('dashboard')"><span class="ni">🏠</span> Início</div>
+    <div class="nav-item" onclick="ir('agenda')"><span class="ni">📅</span> Agenda <span class="nav-badge" id="nb-agenda">0</span></div>
+    <div class="nav-item" onclick="ir('liturgia')"><span class="ni">🕊️</span> Missa/Celebração <span class="nav-badge" id="nb-liturgia">0</span></div>
+    <div class="nav-section">Gestão</div>
+    <div class="nav-item" onclick="ir('reunioes')"><span class="ni">🤝</span> Reuniões <span class="nav-badge" id="nb-reunioes">0</span></div>
+    <div class="nav-item" onclick="ir('tarefas')"><span class="ni">✅</span> Tarefas <span class="nav-badge" id="nb-tarefas">0</span></div>
+    <div class="nav-item" onclick="ir('manutencao')"><span class="ni">🔧</span> Manutenção <span class="nav-badge" id="nb-manutencao">0</span></div>
+    <div class="nav-item" onclick="ir('compras')"><span class="ni">🛒</span> Compras <span class="nav-badge" id="nb-compras">0</span></div>
+    <div class="nav-section">Finanças</div>
+    <div class="nav-item" onclick="ir('dizimos')"><span class="ni">💛</span> Dízimos <span class="nav-badge" id="nb-dizimos">0</span></div>
+    <div class="nav-item" onclick="ir('receitas')"><span class="ni">💰</span> Ofertas/Doações <span class="nav-badge" id="nb-receitas">0</span></div>
+  </div>
+  <div class="sidebar-footer">Igreja Nossa Senhora<br>de Guadalupe · Cachoeiras</div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <h2 id="topbar-titulo">Início</h2>
+    </div>
+    <div class="topbar-data" id="topbar-data"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="resumo-grid">
+      <div class="resumo-card" onclick="ir('agenda')" style="border-top:2px solid var(--roxo)">
+        <span class="rc-icon">📅</span>
+        <div class="rc-num" id="rc-agenda">0</div>
+        <div class="rc-label">Eventos esta semana</div>
+        <div class="rc-sub" id="rc-agenda-sub">—</div>
+      </div>
+      <div class="resumo-card" onclick="ir('liturgia')" style="border-top:2px solid var(--ouro)">
+        <span class="rc-icon">🕊️</span>
+        <div class="rc-num" id="rc-liturgia">0</div>
+        <div class="rc-label">Missas agendadas</div>
+        <div class="rc-sub">Missa/Celebração</div>
+      </div>
+      <div class="resumo-card" onclick="ir('reunioes')" style="border-top:2px solid var(--azul)">
+        <span class="rc-icon">🤝</span>
+        <div class="rc-num" id="rc-reunioes">0</div>
+        <div class="rc-label">Reuniões</div>
+        <div class="rc-sub" id="rc-reunioes-sub">—</div>
+      </div>
+      <div class="resumo-card" onclick="ir('tarefas')" style="border-top:2px solid var(--laranja)">
+        <span class="rc-icon">✅</span>
+        <div class="rc-num" id="rc-tarefas">0</div>
+        <div class="rc-label">Tarefas pendentes</div>
+      </div>
+      <div class="resumo-card" onclick="ir('manutencao')" style="border-top:2px solid var(--vermelho)">
+        <span class="rc-icon">🔧</span>
+        <div class="rc-num" id="rc-manutencao">0</div>
+        <div class="rc-label">Manutenções</div>
+        <div class="rc-sub" id="rc-manut-sub">—</div>
+      </div>
+      <div class="resumo-card" onclick="ir('compras')" style="border-top:2px solid var(--verde)">
+        <span class="rc-icon">🛒</span>
+        <div class="rc-num" id="rc-compras">0</div>
+        <div class="rc-label">Itens a comprar</div>
+      </div>
+      <div class="resumo-card" onclick="ir('dizimos')" style="border-top:2px solid #c9a050">
+        <span class="rc-icon">💛</span>
+        <div class="rc-num" id="rc-dizimos">R$0</div>
+        <div class="rc-label">Dízimos este mês</div>
+        <div class="rc-sub" id="rc-dizimos-sub">—</div>
+      </div>
+      <div class="resumo-card" onclick="ir('receitas')" style="border-top:2px solid var(--verde)">
+        <span class="rc-icon">💰</span>
+        <div class="rc-num" id="rc-receitas">R$0</div>
+        <div class="rc-label">Ofertas/Doações mês</div>
+        <div class="rc-sub" id="rc-receitas-sub">—</div>
+      </div>
+    </div>
+
+    <div class="secao">📆 Próximos Eventos</div>
+    <div id="dash-proximos"></div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="page" id="page-agenda">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarAgenda('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarAgenda('missa',this)">⛪ Missa</button>
+        <button class="filtro-btn" onclick="filtrarAgenda('evento',this)">🎉 Evento</button>
+        <button class="filtro-btn" onclick="filtrarAgenda('reuniao',this)">🤝 Reunião</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-agenda')">＋ Novo</button>
+    </div>
+    <div id="lista-agenda"></div>
+  </div>
+
+  <!-- LITURGIA -->
+  <div class="page" id="page-liturgia">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarLiturgia('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarLiturgia('pendente',this)">⏳ Pendentes</button>
+        <button class="filtro-btn" onclick="filtrarLiturgia('finalizado',this)">✅ Finalizadas</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-liturgia')">＋ Nova Missa</button>
+    </div>
+    <div id="lista-liturgia"></div>
+  </div>
+
+  <!-- REUNIÕES -->
+  <div class="page" id="page-reunioes">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarReuniao('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarReuniao('pendente',this)">⏳ Pendentes</button>
+        <button class="filtro-btn" onclick="filtrarReuniao('realizado',this)">✅ Realizadas</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-reuniao')">＋ Nova Reunião</button>
+    </div>
+    <div id="lista-reunioes"></div>
+  </div>
+
+  <!-- TAREFAS -->
+  <div class="page" id="page-tarefas">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarTarefa('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarTarefa('pendente',this)">⏳ Pendentes</button>
+        <button class="filtro-btn" onclick="filtrarTarefa('urgente',this)">🔴 Urgentes</button>
+        <button class="filtro-btn" onclick="filtrarTarefa('feito',this)">✅ Concluídos</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-tarefa')">＋ Nova Tarefa</button>
+    </div>
+    <div id="lista-tarefas"></div>
+  </div>
+
+  <!-- MANUTENÇÃO -->
+  <div class="page" id="page-manutencao">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarManut('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarManut('pendente',this)">⏳ Pendentes</button>
+        <button class="filtro-btn" onclick="filtrarManut('urgente',this)">🔴 Urgentes</button>
+        <button class="filtro-btn" onclick="filtrarManut('feito',this)">✅ Concluídos</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-manutencao')">＋ Nova Manutenção</button>
+    </div>
+    <div id="lista-manutencao"></div>
+  </div>
+
+  <!-- COMPRAS -->
+  <div class="page" id="page-compras">
+    <div class="divider-header">
+      <div class="filtros-bar" style="margin:0">
+        <button class="filtro-btn active" onclick="filtrarCompra('todos',this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrarCompra('pendente',this)">🛒 A comprar</button>
+        <button class="filtro-btn" onclick="filtrarCompra('comprado',this)">✅ Comprados</button>
+      </div>
+      <button class="btn-novo" onclick="abrirModal('modal-compra')">＋ Adicionar</button>
+    </div>
+    <div id="lista-compras"></div>
+  </div>
+  <!-- DÍZIMOS -->
+  <div class="page" id="page-dizimos">
+    <div class="divider-header" style="flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1">
+        <div class="filtros-bar" style="margin:0">
+          <button class="filtro-btn active" onclick="filtrarDizimo('todos',this)">Todos</button>
+          <button class="filtro-btn" onclick="filtrarDizimo('pendente',this)">⏳ Pendentes</button>
+          <button class="filtro-btn" onclick="filtrarDizimo('recebido',this)">✅ Recebidos</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <label style="font-size:0.72rem;font-weight:600;color:var(--ouro);text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap">📆 Mês</label>
+          <input type="month" id="filtro-mes-dizimo" onchange="renderDizimos()"
+            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:var(--branco);cursor:pointer">
+          <button onclick="limparMesDizimo()" title="Ver todos os meses"
+            style="background:none;border:1px solid var(--borda);border-radius:8px;padding:5px 9px;font-size:0.75rem;color:var(--cinza);cursor:pointer;transition:all .2s"
+            onmouseover="this.style.borderColor='var(--ouro)';this.style.color='var(--ouro)'"
+            onmouseout="this.style.borderColor='var(--borda)';this.style.color='var(--cinza)'">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-novo" onclick="exigirSenha(()=>abrirModal('modal-dizimo'))">＋ Registrar</button>
+        <button class="btn-sec" onclick="abrirAlterarSenha()" style="font-size:0.78rem">🔑 Alterar Senha</button>
+      </div>
+    </div>
+    <div id="resumo-dizimos" style="margin-bottom:20px"></div>
+    <div id="lista-dizimos"></div>
+  </div>
+  <!-- OFERTAS / DOAÇÕES / ALUGUÉIS -->
+  <div class="page" id="page-receitas">
+    <div class="divider-header" style="flex-wrap:wrap;gap:10px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1">
+        <div class="filtros-bar" style="margin:0">
+          <button class="filtro-btn active" onclick="filtrarReceita('todos',this)">Todos</button>
+          <button class="filtro-btn" onclick="filtrarReceita('oferta',this)">🙏 Ofertas</button>
+          <button class="filtro-btn" onclick="filtrarReceita('doacao',this)">❤️ Doações</button>
+          <button class="filtro-btn" onclick="filtrarReceita('aluguel',this)">🏠 Aluguéis</button>
+          <button class="filtro-btn" onclick="filtrarReceita('outro',this)">📦 Outros</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <label style="font-size:0.72rem;font-weight:600;color:var(--ouro);text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap">📆 Mês</label>
+          <input type="month" id="filtro-mes-receita" onchange="renderReceitas()"
+            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:var(--branco);cursor:pointer">
+          <button onclick="limparMesReceita()" title="Ver todos os meses"
+            style="background:none;border:1px solid var(--borda);border-radius:8px;padding:5px 9px;font-size:0.75rem;color:var(--cinza);cursor:pointer;transition:all .2s"
+            onmouseover="this.style.borderColor='var(--ouro)';this.style.color='var(--ouro)'"
+            onmouseout="this.style.borderColor='var(--borda)';this.style.color='var(--cinza)'">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-novo" onclick="exigirSenha(()=>abrirModal('modal-receita'))">＋ Registrar</button>
+        <button class="btn-sec" onclick="abrirAlterarSenha()" style="font-size:0.78rem">🔑 Alterar Senha</button>
+      </div>
+    </div>
+    <div id="resumo-receitas" style="margin-bottom:20px"></div>
+    <div id="lista-receitas"></div>
+  </div>
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODAIS -->
+
+<!-- Agenda -->
+<div id="modal-agenda" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-agenda')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📅 Novo Evento</h3>
+      <button class="modal-close" onclick="fecharModal('modal-agenda')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Título *</label><input type="text" id="ag-titulo" placeholder="Nome do evento"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Tipo</label>
+          <select id="ag-tipo">
+            <option value="missa">⛪ Missa</option>
+            <option value="evento">🎉 Evento</option>
+            <option value="reuniao">🤝 Reunião</option>
+            <option value="outro">📌 Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Data *</label><input type="date" id="ag-data"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Horário</label><input type="time" id="ag-hora"></div>
+        <div class="fg"><label>Local</label><input type="text" id="ag-local" placeholder="Ex: Salão paroquial"></div>
+      </div>
+      <div class="fg"><label>Descrição</label><textarea id="ag-desc" placeholder="Detalhes do evento..."></textarea></div>
+      <div class="fg"><label>Responsável</label><input type="text" id="ag-resp" placeholder="Nome do responsável"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-agenda')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarAgenda()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Missa/Celebração -->
+<div id="modal-liturgia" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-liturgia')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🕊️ Planejar Missa/Celebração</h3>
+      <button class="modal-close" onclick="fecharModal('modal-liturgia')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Descrição da Missa *</label><input type="text" id="li-titulo" placeholder="Ex: Missa Dominical – 3º Domingo do Mês"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="li-data"></div>
+        <div class="fg"><label>Horário</label><input type="time" id="li-hora"></div>
+      </div>
+      <div class="fg"><label>Intenção / Tema</label><input type="text" id="li-intencao" placeholder="Ex: Pelos enfermos da comunidade"></div>
+      <div class="fg"><label>Celebrante</label><input type="text" id="li-celebrante" placeholder="Nome do padre/celebrante"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-liturgia')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarLiturgia()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reunião -->
+<div id="modal-reuniao" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-reuniao')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🤝 Nova Reunião</h3>
+      <button class="modal-close" onclick="fecharModal('modal-reuniao')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Assunto *</label><input type="text" id="re-titulo" placeholder="Tema da reunião"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="re-data"></div>
+        <div class="fg"><label>Horário</label><input type="time" id="re-hora"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Local</label><input type="text" id="re-local" placeholder="Ex: Sala da paróquia"></div>
+        <div class="fg"><label>Responsável</label><input type="text" id="re-resp" placeholder="Quem convocou"></div>
+      </div>
+      <div class="fg"><label>Pauta / Observações</label><textarea id="re-pauta" placeholder="Principais assuntos a tratar..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-reuniao')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarReuniao()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tarefa -->
+<div id="modal-tarefa" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-tarefa')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✅ Nova Tarefa</h3>
+      <button class="modal-close" onclick="fecharModal('modal-tarefa')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Tarefa *</label><input type="text" id="ta-titulo" placeholder="O que precisa ser feito?"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Prioridade</label>
+          <select id="ta-prioridade">
+            <option value="normal">Normal</option>
+            <option value="urgente">🔴 Urgente</option>
+            <option value="baixo">🟢 Baixa</option>
+          </select>
+        </div>
+        <div class="fg"><label>Prazo</label><input type="date" id="ta-prazo"></div>
+      </div>
+      <div class="fg"><label>Responsável</label><input type="text" id="ta-resp" placeholder="Nome do responsável"></div>
+      <div class="fg"><label>Detalhes</label><textarea id="ta-desc" placeholder="Mais informações..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-tarefa')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarTarefa()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manutenção -->
+<div id="modal-manutencao" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-manutencao')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🔧 Nova Manutenção</h3>
+      <button class="modal-close" onclick="fecharModal('modal-manutencao')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>O que precisa fazer? *</label><input type="text" id="ma-titulo" placeholder="Ex: Trocar lâmpadas do altar"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Prioridade</label>
+          <select id="ma-prioridade">
+            <option value="normal">Normal</option>
+            <option value="urgente">🔴 Urgente</option>
+            <option value="baixo">🟢 Baixa</option>
+          </select>
+        </div>
+        <div class="fg"><label>Local</label><input type="text" id="ma-local" placeholder="Ex: Nave principal"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Prazo</label><input type="date" id="ma-prazo"></div>
+        <div class="fg"><label>Responsável</label><input type="text" id="ma-resp" placeholder="Quem vai fazer?"></div>
+      </div>
+      <div class="fg"><label>Detalhes / Observações</label><textarea id="ma-desc" placeholder="Descrição do problema..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-manutencao')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarManutencao()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compra -->
+<div id="modal-compra" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-compra')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🛒 Adicionar Item</h3>
+      <button class="modal-close" onclick="fecharModal('modal-compra')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Item *</label><input type="text" id="co-nome" placeholder="O que precisa comprar?"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Quantidade</label><input type="text" id="co-qtd" placeholder="Ex: 2 unidades, 5kg"></div>
+        <div class="fg"><label>Categoria</label>
+          <select id="co-cat">
+            <option value="liturgia">⛪ Liturgia</option>
+            <option value="limpeza">🧹 Limpeza</option>
+            <option value="escritorio">📋 Escritório</option>
+            <option value="manutencao">🔧 Manutenção</option>
+            <option value="alimentacao">🍞 Alimentação</option>
+            <option value="outro">📦 Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="co-obs" placeholder="Marca, tamanho, onde comprar..."></div>
+      <div class="fg"><label>Responsável pela compra</label><input type="text" id="co-resp" placeholder="Nome do responsável"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-compra')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarCompra()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Missa/Celebração -->
+<div id="modal-editar-liturgia" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-liturgia')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Missa/Celebração</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-liturgia')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-li-id">
+      <div class="fg"><label>Descrição da Missa *</label><input type="text" id="edit-li-titulo"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="edit-li-data"></div>
+        <div class="fg"><label>Horário</label><input type="time" id="edit-li-hora"></div>
+      </div>
+      <div class="fg"><label>Intenção / Tema</label><input type="text" id="edit-li-intencao"></div>
+      <div class="fg"><label>Celebrante</label><input type="text" id="edit-li-celebrante"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-liturgia')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoLiturgia()">✝ Salvar Alterações</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Agenda -->
+<div id="modal-editar-agenda" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-agenda')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Evento</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-agenda')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-ag-id">
+      <div class="fg"><label>Título *</label><input type="text" id="edit-ag-titulo"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Tipo</label>
+          <select id="edit-ag-tipo">
+            <option value="missa">⛪ Missa</option>
+            <option value="evento">🎉 Evento</option>
+            <option value="reuniao">🤝 Reunião</option>
+            <option value="outro">📌 Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Data *</label><input type="date" id="edit-ag-data"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Horário</label><input type="time" id="edit-ag-hora"></div>
+        <div class="fg"><label>Local</label><input type="text" id="edit-ag-local"></div>
+      </div>
+      <div class="fg"><label>Descrição</label><textarea id="edit-ag-desc"></textarea></div>
+      <div class="fg"><label>Responsável</label><input type="text" id="edit-ag-resp"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-agenda')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoAgenda()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Reunião -->
+<div id="modal-editar-reuniao" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-reuniao')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Reunião</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-reuniao')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-re-id">
+      <div class="fg"><label>Assunto *</label><input type="text" id="edit-re-titulo"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="edit-re-data"></div>
+        <div class="fg"><label>Horário</label><input type="time" id="edit-re-hora"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Local</label><input type="text" id="edit-re-local"></div>
+        <div class="fg"><label>Responsável</label><input type="text" id="edit-re-resp"></div>
+      </div>
+      <div class="fg"><label>Pauta</label><textarea id="edit-re-pauta"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-reuniao')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoReuniao()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Tarefa -->
+<div id="modal-editar-tarefa" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-tarefa')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Tarefa</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-tarefa')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-ta-id">
+      <div class="fg"><label>Tarefa *</label><input type="text" id="edit-ta-titulo"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Prioridade</label>
+          <select id="edit-ta-prioridade">
+            <option value="normal">Normal</option>
+            <option value="urgente">🔴 Urgente</option>
+            <option value="baixo">🟢 Baixa</option>
+          </select>
+        </div>
+        <div class="fg"><label>Prazo</label><input type="date" id="edit-ta-prazo"></div>
+      </div>
+      <div class="fg"><label>Responsável</label><input type="text" id="edit-ta-resp"></div>
+      <div class="fg"><label>Detalhes</label><textarea id="edit-ta-desc"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-tarefa')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoTarefa()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Manutenção -->
+<div id="modal-editar-manut" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-manut')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Manutenção</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-manut')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-ma-id">
+      <div class="fg"><label>O que precisa fazer? *</label><input type="text" id="edit-ma-titulo"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Prioridade</label>
+          <select id="edit-ma-prioridade">
+            <option value="normal">Normal</option>
+            <option value="urgente">🔴 Urgente</option>
+            <option value="baixo">🟢 Baixa</option>
+          </select>
+        </div>
+        <div class="fg"><label>Local</label><input type="text" id="edit-ma-local"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Prazo</label><input type="date" id="edit-ma-prazo"></div>
+        <div class="fg"><label>Responsável</label><input type="text" id="edit-ma-resp"></div>
+      </div>
+      <div class="fg"><label>Detalhes</label><textarea id="edit-ma-desc"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-manut')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoManut()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Compra -->
+<div id="modal-editar-compra" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-compra')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Item</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-compra')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-co-id">
+      <div class="fg"><label>Item *</label><input type="text" id="edit-co-nome"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Quantidade</label><input type="text" id="edit-co-qtd"></div>
+        <div class="fg"><label>Categoria</label>
+          <select id="edit-co-cat">
+            <option value="liturgia">⛪ Liturgia</option>
+            <option value="limpeza">🧹 Limpeza</option>
+            <option value="escritorio">📋 Escritório</option>
+            <option value="manutencao">🔧 Manutenção</option>
+            <option value="alimentacao">🍞 Alimentação</option>
+            <option value="outro">📦 Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="edit-co-obs"></div>
+      <div class="fg"><label>Responsável</label><input type="text" id="edit-co-resp"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-compra')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoCompra()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dízimo -->
+<div id="modal-dizimo" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-dizimo')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💛 Registrar Dízimo</h3>
+      <button class="modal-close" onclick="fecharModal('modal-dizimo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg"><label>Dizimista *</label><input type="text" id="dz-nome" placeholder="Nome do dizimista"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Valor (R$) *</label><input type="number" id="dz-valor" placeholder="0,00" min="0" step="0.01"></div>
+        <div class="fg"><label>Data *</label><input type="date" id="dz-data"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Forma de pagamento</label>
+          <select id="dz-forma">
+            <option value="dinheiro">💵 Dinheiro</option>
+            <option value="pix">📱 Pix</option>
+            <option value="transferencia">🏦 Transferência</option>
+            <option value="cheque">📋 Cheque</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mês de referência</label><input type="month" id="dz-mes"></div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="dz-obs" placeholder="Alguma observação..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-dizimo')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarDizimo()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Dízimo -->
+<div id="modal-editar-dizimo" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-dizimo')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Dízimo</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-dizimo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-dz-id">
+      <div class="fg"><label>Dizimista *</label><input type="text" id="edit-dz-nome"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Valor (R$) *</label><input type="number" id="edit-dz-valor" min="0" step="0.01"></div>
+        <div class="fg"><label>Data *</label><input type="date" id="edit-dz-data"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Forma de pagamento</label>
+          <select id="edit-dz-forma">
+            <option value="dinheiro">💵 Dinheiro</option>
+            <option value="pix">📱 Pix</option>
+            <option value="transferencia">🏦 Transferência</option>
+            <option value="cheque">📋 Cheque</option>
+          </select>
+        </div>
+        <div class="fg"><label>Mês de referência</label><input type="month" id="edit-dz-mes"></div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="edit-dz-obs"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-dizimo')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoDizimo()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receita (Oferta/Doação/Aluguel) -->
+<div id="modal-receita" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-receita')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>💰 Nova Entrada</h3>
+      <button class="modal-close" onclick="fecharModal('modal-receita')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg-row">
+        <div class="fg"><label>Tipo *</label>
+          <select id="rc-tipo">
+            <option value="oferta">🙏 Oferta</option>
+            <option value="doacao">❤️ Doação</option>
+            <option value="aluguel">🏠 Aluguel</option>
+            <option value="outro">📦 Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Valor (R$) *</label><input type="number" id="rc-valor" placeholder="0,00" min="0" step="0.01"></div>
+      </div>
+      <div class="fg"><label>Descrição / Origem *</label><input type="text" id="rc-desc" placeholder="Ex: Cesta básica doada, Aluguel salão, Coleta dominical..."></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="rc-data"></div>
+        <div class="fg"><label>Mês de referência</label><input type="month" id="rc-mes"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Forma de recebimento</label>
+          <select id="rc-forma">
+            <option value="dinheiro">💵 Dinheiro</option>
+            <option value="pix">📱 Pix</option>
+            <option value="transferencia">🏦 Transferência</option>
+            <option value="cheque">📋 Cheque</option>
+            <option value="especie">🪙 Espécie</option>
+          </select>
+        </div>
+        <div class="fg"><label>Responsável / Doador</label><input type="text" id="rc-resp" placeholder="Nome (opcional)"></div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="rc-obs" placeholder="Alguma observação..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-receita')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarReceita()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar Receita -->
+<div id="modal-editar-receita" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-editar-receita')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✏️ Editar Entrada</h3>
+      <button class="modal-close" onclick="fecharModal('modal-editar-receita')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-rc-id">
+      <div class="fg-row">
+        <div class="fg"><label>Tipo *</label>
+          <select id="edit-rc-tipo">
+            <option value="oferta">🙏 Oferta</option>
+            <option value="doacao">❤️ Doação</option>
+            <option value="aluguel">🏠 Aluguel</option>
+            <option value="outro">📦 Outro</option>
+          </select>
+        </div>
+        <div class="fg"><label>Valor (R$) *</label><input type="number" id="edit-rc-valor" min="0" step="0.01"></div>
+      </div>
+      <div class="fg"><label>Descrição / Origem *</label><input type="text" id="edit-rc-desc"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Data *</label><input type="date" id="edit-rc-data"></div>
+        <div class="fg"><label>Mês de referência</label><input type="month" id="edit-rc-mes"></div>
+      </div>
+      <div class="fg-row">
+        <div class="fg"><label>Forma de recebimento</label>
+          <select id="edit-rc-forma">
+            <option value="dinheiro">💵 Dinheiro</option>
+            <option value="pix">📱 Pix</option>
+            <option value="transferencia">🏦 Transferência</option>
+            <option value="cheque">📋 Cheque</option>
+            <option value="especie">🪙 Espécie</option>
+          </select>
+        </div>
+        <div class="fg"><label>Responsável / Doador</label><input type="text" id="edit-rc-resp"></div>
+      </div>
+      <div class="fg"><label>Observação</label><input type="text" id="edit-rc-obs"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-editar-receita')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarEdicaoReceita()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Senha Dízimos -->
+<div id="modal-senha-dizimo" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-senha-dizimo')">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <h3>🔒 Área Restrita</h3>
+      <button class="modal-close" onclick="fecharModal('modal-senha-dizimo')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.82rem;color:var(--cinza);margin-bottom:16px;line-height:1.5">
+        Esta área é protegida. Informe a senha para continuar.
+      </p>
+      <div class="fg">
+        <label>Senha</label>
+        <input type="password" id="input-senha-dizimo" placeholder="Digite a senha..." onkeydown="if(event.key==='Enter')confirmarSenhaDizimo()">
+      </div>
+      <div id="senha-erro" style="display:none;color:var(--vermelho);font-size:0.78rem;margin-top:-8px;font-weight:600">❌ Senha incorreta. Tente novamente.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-senha-dizimo')">Cancelar</button>
+      <button class="btn-novo" onclick="confirmarSenhaDizimo()">🔓 Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Alterar Senha Dízimos -->
+<div id="modal-alterar-senha" class="modal-overlay" style="display:none" onclick="fecharModalFora(event,'modal-alterar-senha')">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-header">
+      <h3>🔑 Alterar Senha</h3>
+      <button class="modal-close" onclick="fecharModal('modal-alterar-senha')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg">
+        <label>Senha atual</label>
+        <input type="password" id="as-atual" placeholder="Senha atual">
+      </div>
+      <div class="fg">
+        <label>Nova senha</label>
+        <input type="password" id="as-nova" placeholder="Nova senha">
+      </div>
+      <div class="fg">
+        <label>Confirmar nova senha</label>
+        <input type="password" id="as-confirmar" placeholder="Repita a nova senha">
+      </div>
+      <div id="as-erro" style="display:none;color:var(--vermelho);font-size:0.78rem;font-weight:600"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-sec" onclick="fecharModal('modal-alterar-senha')">Cancelar</button>
+      <button class="btn-novo" onclick="salvarAlteracaoSenha()">✝ Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DADOS ─────────────────────────────────────────────────
+const DB = {
+  get: k => JSON.parse(localStorage.getItem('paroquia_'+k) || '[]'),
+  set: (k,v) => localStorage.setItem('paroquia_'+k, JSON.stringify(v)),
+};
+
+// ── UTILITÁRIOS ──────────────────────────────────────────
+function fmtData(d) {
+  if(!d) return '—';
+  const [y,m,dia] = d.split('-');
+  return `${dia}/${m}/${y}`;
+}
+
+function fmtDataCurta(d) {
+  if(!d) return '—';
+  const [y,m,dia] = d.split('-');
+  const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+  return { dia, mes: meses[parseInt(m)-1] };
+}
+
+function hoje() { return new Date().toISOString().split('T')[0]; }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+function toggleMenu() { document.getElementById('sidebar').classList.toggle('open'); }
+
+// ── NAVEGAÇÃO ─────────────────────────────────────────────
+const titulos = {
+  dashboard:'Início', agenda:'Agenda', liturgia:'Missa/Celebração',
+  reunioes:'Reuniões', tarefas:'Tarefas',
+  manutencao:'Manutenção', compras:'Lista de Compras', dizimos:'Dízimos', receitas:'Ofertas / Doações / Aluguéis'
+};
+
+function ir(pg) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+pg).classList.add('active');
+  document.getElementById('topbar-titulo').textContent = titulos[pg];
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.textContent.trim().includes(titulos[pg].split(' ')[0]))
+      n.classList.add('active');
+  });
+  document.getElementById('sidebar').classList.remove('open');
+  renderPg(pg);
+}
+
+function renderPg(pg) {
+  if(pg==='dashboard') renderDash();
+  if(pg==='agenda')    renderAgenda();
+  if(pg==='liturgia')  renderLiturgia();
+  if(pg==='reunioes')  renderReunioes();
+  if(pg==='tarefas')   renderTarefas();
+  if(pg==='manutencao')renderManutencao();
+  if(pg==='compras')   renderCompras();
+  if(pg==='dizimos')   renderDizimos();
+  if(pg==='receitas')  renderReceitas();
+  atualizarBadges();
+}
+
+// ── MODAIS ─────────────────────────────────────────────────
+function abrirModal(id) { document.getElementById(id).style.display='flex'; }
+function fecharModal(id) { document.getElementById(id).style.display='none'; }
+function fecharModalFora(e, id) { if(e.target.id===id) fecharModal(id); }
+
+// ── BADGES ────────────────────────────────────────────────
+function atualizarBadges() {
+  const ag = DB.get('agenda').filter(x=>x.data>=hoje()).length;
+  const li = DB.get('liturgia').length;
+  const re = DB.get('reunioes').filter(x=>x.status!=='realizado').length;
+  const ta = DB.get('tarefas').filter(x=>x.status!=='feito').length;
+  const ma = DB.get('manutencao').filter(x=>x.status!=='feito').length;
+  const co = DB.get('compras').filter(x=>!x.comprado).length;
+  const dz = DB.get('dizimos').filter(x=>x.status!=='recebido').length;
+  const rc = DB.get('receitas').filter(x=>x.status!=='recebido').length;
+  ['agenda','liturgia','reunioes','tarefas','manutencao','compras','dizimos','receitas'].forEach((k,i)=>{
+    const el = document.getElementById('nb-'+k);
+    const v = [ag,li,re,ta,ma,co,dz,rc][i];
+    el.textContent = v; el.style.display = v>0?'':'none';
+  });
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────
+function renderDash() {
+  const semana = new Date(); semana.setDate(semana.getDate()+7);
+  const sw = semana.toISOString().split('T')[0];
+
+  const ag   = DB.get('agenda').filter(x=>x.data>=hoje()&&x.data<=sw);
+  const li   = DB.get('liturgia').length;
+  const re   = DB.get('reunioes').filter(x=>x.status!=='realizado').length;
+  const ta   = DB.get('tarefas').filter(x=>x.status!=='feito').length;
+  const ma   = DB.get('manutencao').filter(x=>x.status!=='feito').length;
+  const co   = DB.get('compras').filter(x=>!x.comprado).length;
+
+  // Dízimos do mês atual
+  const mesAtual = hoje().substring(0,7);
+  const dzMes = DB.get('dizimos').filter(x=>(x.mes||x.data?.substring(0,7))===mesAtual);
+  const dzTotal = dzMes.reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+
+  document.getElementById('rc-agenda').textContent     = ag.length;
+  document.getElementById('rc-liturgia').textContent   = li;
+  document.getElementById('rc-reunioes').textContent   = re;
+  document.getElementById('rc-tarefas').textContent    = ta;
+  document.getElementById('rc-manutencao').textContent = ma;
+  document.getElementById('rc-compras').textContent    = co;
+  document.getElementById('rc-dizimos').textContent    = 'R$'+dzTotal.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('rc-dizimos-sub').textContent= dzMes.length+' registro'+(dzMes.length!==1?'s':'');
+
+  const rcMes = DB.get('receitas').filter(x=>(x.mes||x.data?.substring(0,7))===mesAtual);
+  const rcTotal = rcMes.reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  document.getElementById('rc-receitas').textContent    = 'R$'+rcTotal.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('rc-receitas-sub').textContent= rcMes.length+' registro'+(rcMes.length!==1?'s':'');
+
+  const proximos = DB.get('agenda').filter(x=>x.data>=hoje()).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,5);
+  const cont = document.getElementById('dash-proximos');
+  if(!proximos.length) {
+    cont.innerHTML = `<div class="empty"><span class="ei">📅</span><p>Nenhum evento agendado.<br>Vá em <b>Agenda</b> para adicionar.</p></div>`;
+    return;
+  }
+  cont.innerHTML = '<div class="lista">'+proximos.map(e=>{
+    const dc = fmtDataCurta(e.data);
+    return `<div class="item-card">
+      <div style="background:var(--ouro3);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:46px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ouro2);line-height:1">${dc.dia}</div>
+        <div style="font-size:0.6rem;color:var(--cinza);text-transform:uppercase">${dc.mes}</div>
+      </div>
+      <div class="item-body">
+        <div class="item-titulo">${e.titulo} <span class="tag tag-${e.tipo||'evento'}">${e.tipo||'evento'}</span></div>
+        <div class="item-meta">
+          ${e.hora?`<span>🕐 ${e.hora}</span>`:''}
+          ${e.local?`<span>📍 ${e.local}</span>`:''}
+          ${e.responsavel?`<span>👤 ${e.responsavel}</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+// ── AGENDA ────────────────────────────────────────────────
+let filtroAgenda = 'todos';
+function filtrarAgenda(f, btn) {
+  filtroAgenda = f;
+  document.querySelectorAll('#page-agenda .filtro-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAgenda();
+}
+
+function renderAgenda() {
+  let lista = DB.get('agenda').sort((a,b)=>a.data.localeCompare(b.data));
+  if(filtroAgenda!=='todos') lista = lista.filter(x=>x.tipo===filtroAgenda);
+  const cont = document.getElementById('lista-agenda');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">📅</span><p>Nenhum evento cadastrado.</p></div>`; return; }
+  const cores = { missa:'var(--roxo)', evento:'var(--laranja)', reuniao:'var(--azul)', outro:'var(--ouro)' };
+  cont.innerHTML = '<div class="lista">'+lista.map(e=>`
+    <div class="item-card">
+      <div class="item-cor" style="background:${cores[e.tipo]||cores.outro}"></div>
+      <div class="item-body">
+        <div class="item-titulo">${e.titulo} <span class="tag tag-${e.tipo||'evento'}">${e.tipo||'evento'}</span></div>
+        <div class="item-meta">
+          <span>📅 ${fmtData(e.data)}</span>
+          ${e.hora?`<span>🕐 ${e.hora}</span>`:''}
+          ${e.local?`<span>📍 ${e.local}</span>`:''}
+          ${e.responsavel?`<span>👤 ${e.responsavel}</span>`:''}
+        </div>
+        ${e.descricao?`<div class="item-desc">${e.descricao}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        <button class="btn-acao btn-acao-azul" onclick="editarAgenda('${e.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="del('agenda','${e.id}')">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function salvarAgenda() {
+  const titulo = document.getElementById('ag-titulo').value.trim();
+  const data   = document.getElementById('ag-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha título e data!'); return; }
+  const lista = DB.get('agenda');
+  lista.push({
+    id: Date.now()+'',
+    titulo, data,
+    tipo:      document.getElementById('ag-tipo').value,
+    hora:      document.getElementById('ag-hora').value,
+    local:     document.getElementById('ag-local').value.trim(),
+    descricao: document.getElementById('ag-desc').value.trim(),
+    responsavel: document.getElementById('ag-resp').value.trim(),
+  });
+  DB.set('agenda', lista);
+  ['ag-titulo','ag-data','ag-hora','ag-local','ag-desc','ag-resp'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-agenda');
+  renderAgenda(); atualizarBadges();
+  toast('✅ Evento salvo!');
+}
+
+// ── LITURGIA ──────────────────────────────────────────────
+const FUNCOES = ['Celebrante','Diácono','Comentarista','1ª Leitura','2ª Leitura','Salmo','Ministro da Eucaristia','Coro / Coral','Coroinhas'];
+
+let filtroLiturgia = 'todos';
+function filtrarLiturgia(f,btn) {
+  filtroLiturgia=f;
+  document.querySelectorAll('#page-liturgia .filtro-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLiturgia();
+}
+
+function renderLiturgia() {
+  let lista = DB.get('liturgia').sort((a,b)=>a.data.localeCompare(b.data));
+  if(filtroLiturgia==='pendente')   lista=lista.filter(x=>x.status!=='finalizado');
+  if(filtroLiturgia==='finalizado') lista=lista.filter(x=>x.status==='finalizado');
+  const cont = document.getElementById('lista-liturgia');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">🕊️</span><p>Nenhuma missa cadastrada.<br>Clique em <b>+ Nova Missa</b> para planejar a celebração.</p></div>`; return; }
+  cont.innerHTML = lista.map(m=>{
+    const dc = fmtDataCurta(m.data);
+    const funcoes = m.funcoes || {};
+    const finalizado = m.status === 'finalizado';
+    return `<div class="missa-card" style="${finalizado?'opacity:0.6':''}">
+      <div class="missa-header">
+        <div class="missa-data-box">
+          <div class="dia">${dc.dia}</div>
+          <div class="mes">${dc.mes}</div>
+        </div>
+        <div class="missa-info">
+          <h4>${m.titulo}</h4>
+          <p>${m.hora||''}${m.hora&&m.celebrante?' · ':''}${m.celebrante||''}</p>
+          ${m.intencao?`<p style="color:var(--ouro);font-size:0.72rem;margin-top:2px">🕊️ ${m.intencao}</p>`:''}
+          ${finalizado?`<span style="display:inline-flex;align-items:center;gap:4px;margin-top:4px;background:rgba(46,125,82,0.15);color:#2e7d52;border:1px solid rgba(46,125,82,0.3);border-radius:20px;padding:2px 10px;font-size:0.7rem;font-weight:600">✅ Finalizada</span>`:''}
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          ${!finalizado
+            ? `<button class="btn-acao btn-acao-verde" onclick="marcarLiturgia('${m.id}')">✅ Finalizar</button>`
+            : `<button class="btn-acao btn-acao-cinza" onclick="marcarLiturgia('${m.id}')">↩️ Reabrir</button>`
+          }
+          <button class="btn-acao btn-acao-azul" onclick="editarLiturgia('${m.id}')">✏️ Editar</button>
+          <button class="btn-acao btn-acao-vermelho" onclick="del('liturgia','${m.id}')">🗑 Excluir</button>
+        </div>
+      </div>
+      <div class="missa-body">
+        ${FUNCOES.map(f=>{
+          const nomes = funcoes[f] || [];
+          return `<div class="funcao-row">
+            <div class="funcao-label">${f}</div>
+            <div class="funcao-nomes" id="fn-${m.id}-${f.replace(/\s/g,'_')}">
+              ${nomes.map(n=>`<span class="nome-tag">${n}<button onclick="remNome('${m.id}','${f}','${n}')">×</button></span>`).join('')}
+            </div>
+            <div class="add-nome-row" style="margin-top:0;flex-shrink:0">
+              <input type="text" id="inp-${m.id}-${f.replace(/\s/g,'_')}" placeholder="+ nome" style="width:100px;padding:5px 8px">
+              <button onclick="addNome('${m.id}','${f}')">+</button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addNome(missaId, funcao) {
+  const key = `inp-${missaId}-${funcao.replace(/\s/g,'_')}`;
+  const inp = document.getElementById(key);
+  const nome = inp.value.trim();
+  if(!nome) return;
+  const lista = DB.get('liturgia');
+  const m = lista.find(x=>x.id===missaId);
+  if(!m) return;
+  if(!m.funcoes) m.funcoes = {};
+  if(!m.funcoes[funcao]) m.funcoes[funcao] = [];
+  if(!m.funcoes[funcao].includes(nome)) m.funcoes[funcao].push(nome);
+  DB.set('liturgia', lista);
+  inp.value = '';
+  renderLiturgia();
+}
+
+function remNome(missaId, funcao, nome) {
+  const lista = DB.get('liturgia');
+  const m = lista.find(x=>x.id===missaId);
+  if(!m||!m.funcoes||!m.funcoes[funcao]) return;
+  m.funcoes[funcao] = m.funcoes[funcao].filter(n=>n!==nome);
+  DB.set('liturgia', lista);
+  renderLiturgia();
+}
+
+function salvarLiturgia() {
+  const titulo = document.getElementById('li-titulo').value.trim();
+  const data   = document.getElementById('li-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha descrição e data!'); return; }
+  const lista = DB.get('liturgia');
+  lista.push({
+    id: Date.now()+'',
+    titulo, data,
+    hora:       document.getElementById('li-hora').value,
+    intencao:   document.getElementById('li-intencao').value.trim(),
+    celebrante: document.getElementById('li-celebrante').value.trim(),
+    funcoes: {},
+  });
+  DB.set('liturgia', lista);
+  ['li-titulo','li-data','li-hora','li-intencao','li-celebrante'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-liturgia');
+  renderLiturgia(); atualizarBadges();
+  toast('✅ Missa salva!');
+}
+
+function editarLiturgia(id) {
+  const m = DB.get('liturgia').find(x=>x.id===id);
+  if(!m) return;
+  document.getElementById('edit-li-id').value        = m.id;
+  document.getElementById('edit-li-titulo').value    = m.titulo || '';
+  document.getElementById('edit-li-data').value      = m.data   || '';
+  document.getElementById('edit-li-hora').value      = m.hora   || '';
+  document.getElementById('edit-li-intencao').value  = m.intencao   || '';
+  document.getElementById('edit-li-celebrante').value= m.celebrante || '';
+  abrirModal('modal-editar-liturgia');
+}
+
+function salvarEdicaoLiturgia() {
+  const id     = document.getElementById('edit-li-id').value;
+  const titulo = document.getElementById('edit-li-titulo').value.trim();
+  const data   = document.getElementById('edit-li-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha descrição e data!'); return; }
+  const lista = DB.get('liturgia');
+  const m = lista.find(x=>x.id===id);
+  if(!m) return;
+  m.titulo     = titulo;
+  m.data       = data;
+  m.hora       = document.getElementById('edit-li-hora').value;
+  m.intencao   = document.getElementById('edit-li-intencao').value.trim();
+  m.celebrante = document.getElementById('edit-li-celebrante').value.trim();
+  DB.set('liturgia', lista);
+  fecharModal('modal-editar-liturgia');
+  renderLiturgia();
+  toast('✅ Missa atualizada!');
+}
+
+function marcarLiturgia(id) {
+  const lista = DB.get('liturgia');
+  const m = lista.find(x=>x.id===id);
+  if(m) m.status = m.status==='finalizado' ? 'pendente' : 'finalizado';
+  DB.set('liturgia', lista);
+  renderLiturgia(); atualizarBadges();
+  toast(m.status==='finalizado' ? '✅ Missa marcada como finalizada!' : '↩️ Missa reaberta.');
+}
+let filtroReuniao = 'todos';
+function filtrarReuniao(f,btn) { filtroReuniao=f; document.querySelectorAll('#page-reunioes .filtro-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderReunioes(); }
+
+function renderReunioes() {
+  let lista = DB.get('reunioes').sort((a,b)=>b.data.localeCompare(a.data));
+  if(filtroReuniao==='pendente') lista=lista.filter(x=>x.status!=='realizado');
+  if(filtroReuniao==='realizado') lista=lista.filter(x=>x.status==='realizado');
+  const cont = document.getElementById('lista-reunioes');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">🤝</span><p>Nenhuma reunião cadastrada.</p></div>`; return; }
+  cont.innerHTML='<div class="lista">'+lista.map(r=>`
+    <div class="item-card ${r.status==='realizado'?'concluido':''}">
+      <div class="item-cor" style="background:var(--azul)"></div>
+      <div class="item-body">
+        <div class="item-titulo">${r.titulo}
+          <span class="tag ${r.status==='realizado'?'tag-feito':'tag-pendente'}">${r.status==='realizado'?'✅ Realizada':'⏳ Pendente'}</span>
+        </div>
+        <div class="item-meta">
+          <span>📅 ${fmtData(r.data)}</span>
+          ${r.hora?`<span>🕐 ${r.hora}</span>`:''}
+          ${r.local?`<span>📍 ${r.local}</span>`:''}
+          ${r.responsavel?`<span>👤 ${r.responsavel}</span>`:''}
+        </div>
+        ${r.pauta?`<div class="item-desc">${r.pauta}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        ${r.status!=='realizado'?`<button class="btn-acao btn-acao-verde" onclick="marcarReuniao('${r.id}')">✅ Realizada</button>`:`<button class="btn-acao btn-acao-cinza" onclick="marcarReuniao('${r.id}')">↩️ Reabrir</button>`}
+        <button class="btn-acao btn-acao-azul" onclick="editarReuniao('${r.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="del('reunioes','${r.id}')">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function marcarReuniao(id) {
+  const lista = DB.get('reunioes');
+  const r = lista.find(x=>x.id===id);
+  if(r) r.status = 'realizado';
+  DB.set('reunioes', lista);
+  renderReunioes(); atualizarBadges();
+  toast('✅ Reunião marcada como realizada!');
+}
+
+function salvarReuniao() {
+  const titulo = document.getElementById('re-titulo').value.trim();
+  const data   = document.getElementById('re-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha assunto e data!'); return; }
+  const lista = DB.get('reunioes');
+  lista.push({
+    id: Date.now()+'',
+    titulo, data, status: 'pendente',
+    hora:       document.getElementById('re-hora').value,
+    local:      document.getElementById('re-local').value.trim(),
+    responsavel:document.getElementById('re-resp').value.trim(),
+    pauta:      document.getElementById('re-pauta').value.trim(),
+  });
+  DB.set('reunioes', lista);
+  ['re-titulo','re-data','re-hora','re-local','re-resp','re-pauta'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-reuniao');
+  renderReunioes(); atualizarBadges();
+  toast('✅ Reunião salva!');
+}
+
+// ── TAREFAS ──────────────────────────────────────────────
+let filtroTarefa = 'todos';
+function filtrarTarefa(f,btn) { filtroTarefa=f; document.querySelectorAll('#page-tarefas .filtro-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderTarefas(); }
+
+function renderTarefas() {
+  let lista = DB.get('tarefas').sort((a,b)=>{
+    if(a.status==='feito'&&b.status!=='feito') return 1;
+    if(a.status!=='feito'&&b.status==='feito') return -1;
+    const pri = {urgente:0,normal:1,baixo:2};
+    return (pri[a.prioridade]||1)-(pri[b.prioridade]||1);
+  });
+  if(filtroTarefa==='pendente') lista=lista.filter(x=>x.status!=='feito');
+  if(filtroTarefa==='urgente')  lista=lista.filter(x=>x.prioridade==='urgente'&&x.status!=='feito');
+  if(filtroTarefa==='feito')    lista=lista.filter(x=>x.status==='feito');
+  const cont = document.getElementById('lista-tarefas');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">✅</span><p>Nenhuma tarefa encontrada.</p></div>`; return; }
+  cont.innerHTML='<div class="lista">'+lista.map(t=>`
+    <div class="item-card ${t.status==='feito'?'concluido':''}">
+      <div class="item-cor" style="background:${t.prioridade==='urgente'?'var(--vermelho)':t.prioridade==='baixo'?'var(--verde)':'var(--laranja)'}"></div>
+      <div class="item-body">
+        <div class="item-titulo">${t.titulo}
+          <span class="tag tag-${t.prioridade||'normal'}">${t.prioridade||'normal'}</span>
+          ${t.status==='feito'?'<span class="tag tag-feito">✅ Feito</span>':''}
+        </div>
+        <div class="item-meta">
+          ${t.prazo?`<span>📅 Prazo: ${fmtData(t.prazo)}</span>`:''}
+          ${t.responsavel?`<span>👤 ${t.responsavel}</span>`:''}
+        </div>
+        ${t.descricao?`<div class="item-desc">${t.descricao}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        ${t.status!=='feito'?`<button class="btn-acao btn-acao-verde" onclick="marcarTarefa('${t.id}')">✅ Concluir</button>`:`<button class="btn-acao btn-acao-cinza" onclick="marcarTarefa('${t.id}')">↩️ Reabrir</button>`}
+        <button class="btn-acao btn-acao-azul" onclick="editarTarefa('${t.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="del('tarefas','${t.id}')">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function marcarTarefa(id) {
+  const lista = DB.get('tarefas');
+  const t = lista.find(x=>x.id===id);
+  if(t) t.status = t.status==='feito'?'pendente':'feito';
+  DB.set('tarefas', lista);
+  renderTarefas(); atualizarBadges();
+  toast('✅ Tarefa atualizada!');
+}
+
+function salvarTarefa() {
+  const titulo = document.getElementById('ta-titulo').value.trim();
+  if(!titulo) { toast('⚠️ Informe a tarefa!'); return; }
+  const lista = DB.get('tarefas');
+  lista.push({
+    id: Date.now()+'', titulo, status: 'pendente',
+    prioridade: document.getElementById('ta-prioridade').value,
+    prazo:      document.getElementById('ta-prazo').value,
+    responsavel:document.getElementById('ta-resp').value.trim(),
+    descricao:  document.getElementById('ta-desc').value.trim(),
+  });
+  DB.set('tarefas', lista);
+  ['ta-titulo','ta-prazo','ta-resp','ta-desc'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-tarefa');
+  renderTarefas(); atualizarBadges();
+  toast('✅ Tarefa salva!');
+}
+
+// ── MANUTENÇÃO ────────────────────────────────────────────
+let filtroManut = 'todos';
+function filtrarManut(f,btn) { filtroManut=f; document.querySelectorAll('#page-manutencao .filtro-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderManutencao(); }
+
+function renderManutencao() {
+  let lista = DB.get('manutencao').sort((a,b)=>{
+    if(a.status==='feito'&&b.status!=='feito') return 1;
+    if(a.status!=='feito'&&b.status==='feito') return -1;
+    return 0;
+  });
+  if(filtroManut==='pendente') lista=lista.filter(x=>x.status!=='feito');
+  if(filtroManut==='urgente')  lista=lista.filter(x=>x.prioridade==='urgente'&&x.status!=='feito');
+  if(filtroManut==='feito')    lista=lista.filter(x=>x.status==='feito');
+  const cont = document.getElementById('lista-manutencao');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">🔧</span><p>Nenhuma manutenção cadastrada.</p></div>`; return; }
+  cont.innerHTML='<div class="lista">'+lista.map(m=>`
+    <div class="item-card ${m.status==='feito'?'concluido':''}">
+      <div class="item-cor" style="background:${m.prioridade==='urgente'?'var(--vermelho)':m.prioridade==='baixo'?'var(--verde)':'var(--laranja)'}"></div>
+      <div class="item-body">
+        <div class="item-titulo">${m.titulo}
+          <span class="tag tag-${m.prioridade||'normal'}">${m.prioridade||'normal'}</span>
+          ${m.status==='feito'?'<span class="tag tag-feito">✅ Concluído</span>':''}
+        </div>
+        <div class="item-meta">
+          ${m.local?`<span>📍 ${m.local}</span>`:''}
+          ${m.prazo?`<span>📅 Prazo: ${fmtData(m.prazo)}</span>`:''}
+          ${m.responsavel?`<span>👤 ${m.responsavel}</span>`:''}
+        </div>
+        ${m.descricao?`<div class="item-desc">${m.descricao}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        ${m.status!=='feito'?`<button class="btn-acao btn-acao-verde" onclick="marcarManut('${m.id}')">✅ Concluir</button>`:`<button class="btn-acao btn-acao-cinza" onclick="marcarManut('${m.id}')">↩️ Reabrir</button>`}
+        <button class="btn-acao btn-acao-azul" onclick="editarManut('${m.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="del('manutencao','${m.id}')">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function marcarManut(id) {
+  const lista = DB.get('manutencao');
+  const m = lista.find(x=>x.id===id);
+  if(m) m.status = m.status==='feito'?'pendente':'feito';
+  DB.set('manutencao', lista);
+  renderManutencao(); atualizarBadges();
+  toast('✅ Manutenção atualizada!');
+}
+
+function salvarManutencao() {
+  const titulo = document.getElementById('ma-titulo').value.trim();
+  if(!titulo) { toast('⚠️ Descreva o que precisa fazer!'); return; }
+  const lista = DB.get('manutencao');
+  lista.push({
+    id: Date.now()+'', titulo, status: 'pendente',
+    prioridade: document.getElementById('ma-prioridade').value,
+    local:      document.getElementById('ma-local').value.trim(),
+    prazo:      document.getElementById('ma-prazo').value,
+    responsavel:document.getElementById('ma-resp').value.trim(),
+    descricao:  document.getElementById('ma-desc').value.trim(),
+  });
+  DB.set('manutencao', lista);
+  ['ma-titulo','ma-local','ma-prazo','ma-resp','ma-desc'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-manutencao');
+  renderManutencao(); atualizarBadges();
+  toast('✅ Manutenção salva!');
+}
+
+// ── COMPRAS ──────────────────────────────────────────────
+let filtroCompra = 'todos';
+function filtrarCompra(f,btn) { filtroCompra=f; document.querySelectorAll('#page-compras .filtro-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderCompras(); }
+
+const catIcons = { liturgia:'⛪', limpeza:'🧹', escritorio:'📋', manutencao:'🔧', alimentacao:'🍞', outro:'📦' };
+
+function renderCompras() {
+  let lista = DB.get('compras');
+  if(filtroCompra==='pendente') lista=lista.filter(x=>!x.comprado);
+  if(filtroCompra==='comprado') lista=lista.filter(x=>x.comprado);
+  const cont = document.getElementById('lista-compras');
+  if(!lista.length) { cont.innerHTML=`<div class="empty"><span class="ei">🛒</span><p>Lista de compras vazia.</p></div>`; return; }
+
+  // Agrupar por categoria
+  const grupos = {};
+  lista.forEach(c=>{
+    const cat = c.categoria||'outro';
+    if(!grupos[cat]) grupos[cat]=[];
+    grupos[cat].push(c);
+  });
+
+  cont.innerHTML = Object.entries(grupos).map(([cat, itens])=>`
+    <div style="margin-bottom:20px">
+      <div style="font-size:0.78rem;font-weight:600;color:var(--ouro);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;padding-left:4px">
+        ${catIcons[cat]||'📦'} ${cat}
+      </div>
+      ${itens.map(c=>`
+        <div class="compra-item ${c.comprado?'comprado':''}" onclick="toggleCompra('${c.id}')">
+          <div class="compra-check">${c.comprado?'✓':''}</div>
+          <div class="compra-nome">
+            ${c.nome}
+            ${c.obs?`<div style="font-size:0.72rem;color:var(--cinza);margin-top:2px">${c.obs}</div>`:''}
+            ${c.responsavel?`<div style="font-size:0.7rem;color:rgba(201,158,60,0.5);margin-top:1px">👤 ${c.responsavel}</div>`:''}
+          </div>
+          ${c.quantidade?`<span class="compra-qtd">${c.quantidade}</span>`:''}
+          <button class="btn-acao btn-acao-azul" onclick="event.stopPropagation();editarCompra('${c.id}')">✏️ Editar</button>
+          <button class="btn-acao btn-acao-vermelho" onclick="event.stopPropagation();del('compras','${c.id}')">🗑 Excluir</button>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function toggleCompra(id) {
+  const lista = DB.get('compras');
+  const c = lista.find(x=>x.id===id);
+  if(c) c.comprado = !c.comprado;
+  DB.set('compras', lista);
+  renderCompras(); atualizarBadges();
+}
+
+function salvarCompra() {
+  const nome = document.getElementById('co-nome').value.trim();
+  if(!nome) { toast('⚠️ Informe o item!'); return; }
+  const lista = DB.get('compras');
+  lista.push({
+    id: Date.now()+'', nome, comprado: false,
+    quantidade: document.getElementById('co-qtd').value.trim(),
+    categoria:  document.getElementById('co-cat').value,
+    obs:        document.getElementById('co-obs').value.trim(),
+    responsavel:document.getElementById('co-resp').value.trim(),
+  });
+  DB.set('compras', lista);
+  ['co-nome','co-qtd','co-obs','co-resp'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-compra');
+  renderCompras(); atualizarBadges();
+  toast('✅ Item adicionado!');
+}
+
+// ── EDIÇÃO: AGENDA ────────────────────────────────────────
+function editarAgenda(id) {
+  const e = DB.get('agenda').find(x=>x.id===id); if(!e) return;
+  document.getElementById('edit-ag-id').value     = e.id;
+  document.getElementById('edit-ag-titulo').value = e.titulo||'';
+  document.getElementById('edit-ag-tipo').value   = e.tipo||'evento';
+  document.getElementById('edit-ag-data').value   = e.data||'';
+  document.getElementById('edit-ag-hora').value   = e.hora||'';
+  document.getElementById('edit-ag-local').value  = e.local||'';
+  document.getElementById('edit-ag-desc').value   = e.descricao||'';
+  document.getElementById('edit-ag-resp').value   = e.responsavel||'';
+  abrirModal('modal-editar-agenda');
+}
+function salvarEdicaoAgenda() {
+  const id = document.getElementById('edit-ag-id').value;
+  const titulo = document.getElementById('edit-ag-titulo').value.trim();
+  const data   = document.getElementById('edit-ag-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha título e data!'); return; }
+  const lista = DB.get('agenda');
+  const e = lista.find(x=>x.id===id); if(!e) return;
+  e.titulo      = titulo; e.data = data;
+  e.tipo        = document.getElementById('edit-ag-tipo').value;
+  e.hora        = document.getElementById('edit-ag-hora').value;
+  e.local       = document.getElementById('edit-ag-local').value.trim();
+  e.descricao   = document.getElementById('edit-ag-desc').value.trim();
+  e.responsavel = document.getElementById('edit-ag-resp').value.trim();
+  DB.set('agenda', lista);
+  fecharModal('modal-editar-agenda');
+  renderAgenda(); toast('✅ Evento atualizado!');
+}
+
+// ── EDIÇÃO: REUNIÃO ───────────────────────────────────────
+function editarReuniao(id) {
+  const r = DB.get('reunioes').find(x=>x.id===id); if(!r) return;
+  document.getElementById('edit-re-id').value     = r.id;
+  document.getElementById('edit-re-titulo').value = r.titulo||'';
+  document.getElementById('edit-re-data').value   = r.data||'';
+  document.getElementById('edit-re-hora').value   = r.hora||'';
+  document.getElementById('edit-re-local').value  = r.local||'';
+  document.getElementById('edit-re-resp').value   = r.responsavel||'';
+  document.getElementById('edit-re-pauta').value  = r.pauta||'';
+  abrirModal('modal-editar-reuniao');
+}
+function salvarEdicaoReuniao() {
+  const id = document.getElementById('edit-re-id').value;
+  const titulo = document.getElementById('edit-re-titulo').value.trim();
+  const data   = document.getElementById('edit-re-data').value;
+  if(!titulo||!data) { toast('⚠️ Preencha assunto e data!'); return; }
+  const lista = DB.get('reunioes');
+  const r = lista.find(x=>x.id===id); if(!r) return;
+  r.titulo      = titulo; r.data = data;
+  r.hora        = document.getElementById('edit-re-hora').value;
+  r.local       = document.getElementById('edit-re-local').value.trim();
+  r.responsavel = document.getElementById('edit-re-resp').value.trim();
+  r.pauta       = document.getElementById('edit-re-pauta').value.trim();
+  DB.set('reunioes', lista);
+  fecharModal('modal-editar-reuniao');
+  renderReunioes(); toast('✅ Reunião atualizada!');
+}
+
+// ── EDIÇÃO: TAREFA ────────────────────────────────────────
+function editarTarefa(id) {
+  const t = DB.get('tarefas').find(x=>x.id===id); if(!t) return;
+  document.getElementById('edit-ta-id').value         = t.id;
+  document.getElementById('edit-ta-titulo').value     = t.titulo||'';
+  document.getElementById('edit-ta-prioridade').value = t.prioridade||'normal';
+  document.getElementById('edit-ta-prazo').value      = t.prazo||'';
+  document.getElementById('edit-ta-resp').value       = t.responsavel||'';
+  document.getElementById('edit-ta-desc').value       = t.descricao||'';
+  abrirModal('modal-editar-tarefa');
+}
+function salvarEdicaoTarefa() {
+  const id = document.getElementById('edit-ta-id').value;
+  const titulo = document.getElementById('edit-ta-titulo').value.trim();
+  if(!titulo) { toast('⚠️ Informe a tarefa!'); return; }
+  const lista = DB.get('tarefas');
+  const t = lista.find(x=>x.id===id); if(!t) return;
+  t.titulo      = titulo;
+  t.prioridade  = document.getElementById('edit-ta-prioridade').value;
+  t.prazo       = document.getElementById('edit-ta-prazo').value;
+  t.responsavel = document.getElementById('edit-ta-resp').value.trim();
+  t.descricao   = document.getElementById('edit-ta-desc').value.trim();
+  DB.set('tarefas', lista);
+  fecharModal('modal-editar-tarefa');
+  renderTarefas(); toast('✅ Tarefa atualizada!');
+}
+
+// ── EDIÇÃO: MANUTENÇÃO ────────────────────────────────────
+function editarManut(id) {
+  const m = DB.get('manutencao').find(x=>x.id===id); if(!m) return;
+  document.getElementById('edit-ma-id').value         = m.id;
+  document.getElementById('edit-ma-titulo').value     = m.titulo||'';
+  document.getElementById('edit-ma-prioridade').value = m.prioridade||'normal';
+  document.getElementById('edit-ma-local').value      = m.local||'';
+  document.getElementById('edit-ma-prazo').value      = m.prazo||'';
+  document.getElementById('edit-ma-resp').value       = m.responsavel||'';
+  document.getElementById('edit-ma-desc').value       = m.descricao||'';
+  abrirModal('modal-editar-manut');
+}
+function salvarEdicaoManut() {
+  const id = document.getElementById('edit-ma-id').value;
+  const titulo = document.getElementById('edit-ma-titulo').value.trim();
+  if(!titulo) { toast('⚠️ Descreva o que precisa fazer!'); return; }
+  const lista = DB.get('manutencao');
+  const m = lista.find(x=>x.id===id); if(!m) return;
+  m.titulo      = titulo;
+  m.prioridade  = document.getElementById('edit-ma-prioridade').value;
+  m.local       = document.getElementById('edit-ma-local').value.trim();
+  m.prazo       = document.getElementById('edit-ma-prazo').value;
+  m.responsavel = document.getElementById('edit-ma-resp').value.trim();
+  m.descricao   = document.getElementById('edit-ma-desc').value.trim();
+  DB.set('manutencao', lista);
+  fecharModal('modal-editar-manut');
+  renderManutencao(); toast('✅ Manutenção atualizada!');
+}
+
+// ── EDIÇÃO: COMPRA ────────────────────────────────────────
+function editarCompra(id) {
+  const c = DB.get('compras').find(x=>x.id===id); if(!c) return;
+  document.getElementById('edit-co-id').value    = c.id;
+  document.getElementById('edit-co-nome').value  = c.nome||'';
+  document.getElementById('edit-co-qtd').value   = c.quantidade||'';
+  document.getElementById('edit-co-cat').value   = c.categoria||'outro';
+  document.getElementById('edit-co-obs').value   = c.obs||'';
+  document.getElementById('edit-co-resp').value  = c.responsavel||'';
+  abrirModal('modal-editar-compra');
+}
+function salvarEdicaoCompra() {
+  const id = document.getElementById('edit-co-id').value;
+  const nome = document.getElementById('edit-co-nome').value.trim();
+  if(!nome) { toast('⚠️ Informe o item!'); return; }
+  const lista = DB.get('compras');
+  const c = lista.find(x=>x.id===id); if(!c) return;
+  c.nome       = nome;
+  c.quantidade = document.getElementById('edit-co-qtd').value.trim();
+  c.categoria  = document.getElementById('edit-co-cat').value;
+  c.obs        = document.getElementById('edit-co-obs').value.trim();
+  c.responsavel= document.getElementById('edit-co-resp').value.trim();
+  DB.set('compras', lista);
+  fecharModal('modal-editar-compra');
+  renderCompras(); toast('✅ Item atualizado!');
+}
+
+// ── EXCLUIR GENÉRICO ─────────────────────────────────────
+function del(chave, id) {
+  if(!confirm('Excluir este item?')) return;
+  DB.set(chave, DB.get(chave).filter(x=>x.id!==id));
+  renderPg(document.querySelector('.page.active').id.replace('page-',''));
+  atualizarBadges();
+  toast('🗑 Excluído.');
+}
+
+// ── SENHA DÍZIMOS ─────────────────────────────────────────
+const SENHA_KEY = 'paroquia_dizimo_senha';
+const SENHA_DEFAULT = '1234';
+let _senhaCallback = null;
+let _dizimoAutenticado = false;
+
+function getSenha() {
+  return localStorage.getItem(SENHA_KEY) || SENHA_DEFAULT;
+}
+
+function exigirSenha(callback) {
+  if(_dizimoAutenticado) { callback(); return; }
+  _senhaCallback = callback;
+  document.getElementById('input-senha-dizimo').value = '';
+  document.getElementById('senha-erro').style.display = 'none';
+  abrirModal('modal-senha-dizimo');
+  setTimeout(()=>document.getElementById('input-senha-dizimo').focus(), 100);
+}
+
+function confirmarSenhaDizimo() {
+  const digitada = document.getElementById('input-senha-dizimo').value;
+  if(digitada === getSenha()) {
+    _dizimoAutenticado = true;
+    fecharModal('modal-senha-dizimo');
+    document.getElementById('senha-erro').style.display = 'none';
+    if(_senhaCallback) { _senhaCallback(); _senhaCallback = null; }
+    // Desautentica após 10 minutos de inatividade
+    clearTimeout(window._dzAuthTimer);
+    window._dzAuthTimer = setTimeout(()=>{ _dizimoAutenticado=false; }, 10*60*1000);
+  } else {
+    document.getElementById('senha-erro').style.display = 'block';
+    document.getElementById('input-senha-dizimo').value = '';
+    document.getElementById('input-senha-dizimo').focus();
+  }
+}
+
+function abrirAlterarSenha() {
+  exigirSenha(()=>{
+    ['as-atual','as-nova','as-confirmar'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('as-erro').style.display='none';
+    abrirModal('modal-alterar-senha');
+  });
+}
+
+function salvarAlteracaoSenha() {
+  const atual     = document.getElementById('as-atual').value;
+  const nova      = document.getElementById('as-nova').value;
+  const confirmar = document.getElementById('as-confirmar').value;
+  const erroEl    = document.getElementById('as-erro');
+  if(atual !== getSenha()) { erroEl.textContent='❌ Senha atual incorreta.'; erroEl.style.display='block'; return; }
+  if(nova.length < 4)      { erroEl.textContent='❌ A nova senha deve ter pelo menos 4 caracteres.'; erroEl.style.display='block'; return; }
+  if(nova !== confirmar)   { erroEl.textContent='❌ As senhas não coincidem.'; erroEl.style.display='block'; return; }
+  localStorage.setItem(SENHA_KEY, nova);
+  fecharModal('modal-alterar-senha');
+  toast('✅ Senha alterada com sucesso!');
+}
+
+// ── DÍZIMOS ───────────────────────────────────────────────
+let filtroDizimo = 'todos';
+function filtrarDizimo(f, btn) {
+  filtroDizimo = f;
+  document.querySelectorAll('#page-dizimos .filtro-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDizimos();
+}
+function limparMesDizimo() {
+  const el = document.getElementById('filtro-mes-dizimo');
+  if(el) el.value = '';
+  renderDizimos();
+}
+
+const formaIcons = { dinheiro:'💵', pix:'📱', transferencia:'🏦', cheque:'📋' };
+
+function renderDizimos() {
+  let lista = DB.get('dizimos').sort((a,b)=>b.data.localeCompare(a.data));
+  if(filtroDizimo==='pendente') lista=lista.filter(x=>x.status!=='recebido');
+  if(filtroDizimo==='recebido') lista=lista.filter(x=>x.status==='recebido');
+
+  const mesFiltro = document.getElementById('filtro-mes-dizimo')?.value || '';
+  if(mesFiltro) lista = lista.filter(x=>(x.mes||x.data?.substring(0,7))===mesFiltro);
+
+  // Resumo — sempre sobre a lista filtrada por mês (ou todos)
+  const base = mesFiltro
+    ? DB.get('dizimos').filter(x=>(x.mes||x.data?.substring(0,7))===mesFiltro)
+    : DB.get('dizimos');
+  const total    = base.reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const mesAtual = hoje().substring(0,7);
+  const totalMes = DB.get('dizimos').filter(x=>(x.mes||x.data?.substring(0,7))===mesAtual).reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const labelMes = mesFiltro ? `<span style="font-size:0.72rem;color:var(--ouro);font-weight:600;margin-left:6px">📆 ${mesFiltro}</span>` : '';
+  document.getElementById('resumo-dizimos').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:4px">
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ouro2)">R$${total.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Este mês</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--verde)">R$${totalMes.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Registros${mesFiltro?' (filtro)':''}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ouro2)">${base.length}</div>
+      </div>
+    </div>`;
+
+  const cont = document.getElementById('lista-dizimos');
+  if(!lista.length) {
+    cont.innerHTML=`<div class="empty"><span class="ei">💛</span><p>${mesFiltro?'Nenhum dízimo encontrado para este mês.':'Nenhum dízimo registrado.'}<br>Clique em <b>+ Registrar</b> para adicionar.</p></div>`;
+    return;
+  }
+  cont.innerHTML='<div class="lista">'+lista.map(d=>`
+    <div class="item-card ${d.status==='recebido'?'concluido':''}">
+      <div class="item-cor" style="background:#c9a050"></div>
+      <div class="item-body">
+        <div class="item-titulo">
+          ${d.nome}
+          <span class="tag ${d.status==='recebido'?'tag-feito':'tag-pendente'}">${d.status==='recebido'?'✅ Recebido':'⏳ Pendente'}</span>
+        </div>
+        <div class="item-meta">
+          <span>📅 ${fmtData(d.data)}</span>
+          <span style="font-weight:600;color:var(--ouro2)">R$ ${parseFloat(d.valor||0).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span>
+          ${d.forma?`<span>${formaIcons[d.forma]||''} ${d.forma}</span>`:''}
+          ${d.mes?`<span>📆 Ref: ${d.mes}</span>`:''}
+        </div>
+        ${d.obs?`<div class="item-desc">${d.obs}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        ${d.status!=='recebido'
+          ?`<button class="btn-acao btn-acao-verde" onclick="marcarDizimo('${d.id}')">✅ Recebido</button>`
+          :`<button class="btn-acao btn-acao-cinza" onclick="marcarDizimo('${d.id}')">↩️ Reabrir</button>`}
+        <button class="btn-acao btn-acao-azul" onclick="editarDizimo('${d.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="exigirSenha(()=>del('dizimos','${d.id}'))">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function salvarDizimo() {
+  exigirSenha(_salvarDizimo);
+}
+function _salvarDizimo() {
+  const nome  = document.getElementById('dz-nome').value.trim();
+  const valor = document.getElementById('dz-valor').value;
+  const data  = document.getElementById('dz-data').value;
+  if(!nome||!valor||!data) { toast('⚠️ Preencha nome, valor e data!'); return; }
+  const lista = DB.get('dizimos');
+  lista.push({
+    id: Date.now()+'', nome, valor, data,
+    forma:  document.getElementById('dz-forma').value,
+    mes:    document.getElementById('dz-mes').value,
+    obs:    document.getElementById('dz-obs').value.trim(),
+    status: 'pendente',
+  });
+  DB.set('dizimos', lista);
+  ['dz-nome','dz-valor','dz-obs'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-dizimo');
+  renderDizimos(); atualizarBadges(); renderDash();
+  toast('✅ Dízimo registrado!');
+}
+
+function marcarDizimo(id) {
+  exigirSenha(()=>_marcarDizimo(id));
+}
+function _marcarDizimo(id) {
+  const lista = DB.get('dizimos');
+  const d = lista.find(x=>x.id===id);
+  if(d) d.status = d.status==='recebido' ? 'pendente' : 'recebido';
+  DB.set('dizimos', lista);
+  renderDizimos(); atualizarBadges(); renderDash();
+  toast(d.status==='recebido' ? '✅ Dízimo marcado como recebido!' : '↩️ Dízimo reaberto.');
+}
+
+function editarDizimo(id) {
+  exigirSenha(()=>_editarDizimo(id));
+}
+function _editarDizimo(id) {
+  const d = DB.get('dizimos').find(x=>x.id===id); if(!d) return;
+  document.getElementById('edit-dz-id').value    = d.id;
+  document.getElementById('edit-dz-nome').value  = d.nome||'';
+  document.getElementById('edit-dz-valor').value = d.valor||'';
+  document.getElementById('edit-dz-data').value  = d.data||'';
+  document.getElementById('edit-dz-forma').value = d.forma||'dinheiro';
+  document.getElementById('edit-dz-mes').value   = d.mes||'';
+  document.getElementById('edit-dz-obs').value   = d.obs||'';
+  abrirModal('modal-editar-dizimo');
+}
+
+function salvarEdicaoDizimo() {
+  exigirSenha(_salvarEdicaoDizimo);
+}
+function _salvarEdicaoDizimo() {
+  const id    = document.getElementById('edit-dz-id').value;
+  const nome  = document.getElementById('edit-dz-nome').value.trim();
+  const valor = document.getElementById('edit-dz-valor').value;
+  const data  = document.getElementById('edit-dz-data').value;
+  if(!nome||!valor||!data) { toast('⚠️ Preencha nome, valor e data!'); return; }
+  const lista = DB.get('dizimos');
+  const d = lista.find(x=>x.id===id); if(!d) return;
+  d.nome  = nome; d.valor = valor; d.data = data;
+  d.forma = document.getElementById('edit-dz-forma').value;
+  d.mes   = document.getElementById('edit-dz-mes').value;
+  d.obs   = document.getElementById('edit-dz-obs').value.trim();
+  DB.set('dizimos', lista);
+  fecharModal('modal-editar-dizimo');
+  renderDizimos(); renderDash();
+  toast('✅ Dízimo atualizado!');
+}
+
+// ── OFERTAS / DOAÇÕES / ALUGUÉIS ─────────────────────────
+const tipoReceitaIcons = { oferta:'🙏', doacao:'❤️', aluguel:'🏠', outro:'📦' };
+const tipoReceitaCores = { oferta:'var(--roxo)', doacao:'var(--vermelho)', aluguel:'var(--azul)', outro:'var(--cinza)' };
+
+let filtroReceita = 'todos';
+function filtrarReceita(f, btn) {
+  filtroReceita = f;
+  document.querySelectorAll('#page-receitas .filtro-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderReceitas();
+}
+function limparMesReceita() {
+  const el = document.getElementById('filtro-mes-receita');
+  if(el) el.value = '';
+  renderReceitas();
+}
+
+function renderReceitas() {
+  let lista = DB.get('receitas').sort((a,b)=>b.data.localeCompare(a.data));
+  if(filtroReceita!=='todos') lista = lista.filter(x=>x.tipo===filtroReceita);
+
+  const mesFiltro = document.getElementById('filtro-mes-receita')?.value || '';
+  if(mesFiltro) lista = lista.filter(x=>(x.mes||x.data?.substring(0,7))===mesFiltro);
+
+  // Resumo — sobre base filtrada por mês
+  const base = mesFiltro
+    ? DB.get('receitas').filter(x=>(x.mes||x.data?.substring(0,7))===mesFiltro)
+    : DB.get('receitas');
+  const todos = DB.get('receitas');
+  const mesAtual = hoje().substring(0,7);
+  const totalGeral = base.reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const totalMes   = todos.filter(x=>(x.mes||x.data?.substring(0,7))===mesAtual).reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const totOferta  = base.filter(x=>x.tipo==='oferta').reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const totDoacao  = base.filter(x=>x.tipo==='doacao').reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const totAluguel = base.filter(x=>x.tipo==='aluguel').reduce((s,x)=>s+(parseFloat(x.valor)||0),0);
+  const labelMes = mesFiltro ? `<span style="font-size:0.72rem;color:var(--ouro);font-weight:600;margin-left:6px">📆 ${mesFiltro}</span>` : '';
+
+  document.getElementById('resumo-receitas').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-bottom:4px">
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ouro2)">R$${totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Este mês</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--verde)">R$${totalMes.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">🙏 Ofertas${mesFiltro?' (filtro)':''}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--roxo)">R$${totOferta.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">❤️ Doações${mesFiltro?' (filtro)':''}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--vermelho)">R$${totDoacao.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">🏠 Aluguéis${mesFiltro?' (filtro)':''}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--azul)">R$${totAluguel.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
+        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Registros${mesFiltro?' (filtro)':''}</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ouro2)">${base.length}</div>
+      </div>
+    </div>`;
+
+  const cont = document.getElementById('lista-receitas');
+  if(!lista.length) {
+    cont.innerHTML=`<div class="empty"><span class="ei">💰</span><p>${mesFiltro?'Nenhuma entrada encontrada para este mês.':'Nenhuma entrada registrada.'}<br>Clique em <b>+ Registrar</b> para adicionar.</p></div>`;
+    return;
+  }
+  cont.innerHTML='<div class="lista">'+lista.map(r=>`
+    <div class="item-card ${r.status==='recebido'?'concluido':''}">
+      <div class="item-cor" style="background:${tipoReceitaCores[r.tipo]||'var(--cinza)'}"></div>
+      <div class="item-body">
+        <div class="item-titulo">
+          ${tipoReceitaIcons[r.tipo]||'📦'} ${r.desc}
+          <span class="tag ${r.status==='recebido'?'tag-feito':'tag-pendente'}">${r.status==='recebido'?'✅ Recebido':'⏳ Pendente'}</span>
+        </div>
+        <div class="item-meta">
+          <span>📅 ${fmtData(r.data)}</span>
+          <span style="font-weight:600;color:var(--verde)">R$ ${parseFloat(r.valor||0).toLocaleString('pt-BR',{minimumFractionDigits:2})}</span>
+          ${r.forma?`<span>${formaIcons[r.forma]||'💵'} ${r.forma}</span>`:''}
+          ${r.mes?`<span>📆 Ref: ${r.mes}</span>`:''}
+          ${r.resp?`<span>👤 ${r.resp}</span>`:''}
+        </div>
+        ${r.obs?`<div class="item-desc">${r.obs}</div>`:''}
+      </div>
+      <div class="item-acoes">
+        ${r.status!=='recebido'
+          ?`<button class="btn-acao btn-acao-verde" onclick="marcarReceita('${r.id}')">✅ Recebido</button>`
+          :`<button class="btn-acao btn-acao-cinza" onclick="marcarReceita('${r.id}')">↩️ Reabrir</button>`}
+        <button class="btn-acao btn-acao-azul" onclick="editarReceita('${r.id}')">✏️ Editar</button>
+        <button class="btn-acao btn-acao-vermelho" onclick="exigirSenha(()=>del('receitas','${r.id}'))">🗑 Excluir</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+function salvarReceita() {
+  exigirSenha(_salvarReceita);
+}
+function _salvarReceita() {
+  const desc  = document.getElementById('rc-desc').value.trim();
+  const valor = document.getElementById('rc-valor').value;
+  const data  = document.getElementById('rc-data').value;
+  if(!desc||!valor||!data) { toast('⚠️ Preencha descrição, valor e data!'); return; }
+  const lista = DB.get('receitas');
+  lista.push({
+    id: Date.now()+'',
+    tipo:   document.getElementById('rc-tipo').value,
+    desc, valor, data,
+    mes:    document.getElementById('rc-mes').value,
+    forma:  document.getElementById('rc-forma').value,
+    resp:   document.getElementById('rc-resp').value.trim(),
+    obs:    document.getElementById('rc-obs').value.trim(),
+    status: 'pendente',
+  });
+  DB.set('receitas', lista);
+  ['rc-desc','rc-valor','rc-resp','rc-obs'].forEach(id=>document.getElementById(id).value='');
+  fecharModal('modal-receita');
+  renderReceitas(); atualizarBadges(); renderDash();
+  toast('✅ Entrada registrada!');
+}
+
+function marcarReceita(id) {
+  exigirSenha(()=>_marcarReceita(id));
+}
+function _marcarReceita(id) {
+  const lista = DB.get('receitas');
+  const r = lista.find(x=>x.id===id);
+  if(r) r.status = r.status==='recebido' ? 'pendente' : 'recebido';
+  DB.set('receitas', lista);
+  renderReceitas(); atualizarBadges(); renderDash();
+  toast(r.status==='recebido' ? '✅ Marcado como recebido!' : '↩️ Reaberto.');
+}
+
+function editarReceita(id) {
+  exigirSenha(()=>_editarReceita(id));
+}
+function _editarReceita(id) {
+  const r = DB.get('receitas').find(x=>x.id===id); if(!r) return;
+  document.getElementById('edit-rc-id').value    = r.id;
+  document.getElementById('edit-rc-tipo').value  = r.tipo||'oferta';
+  document.getElementById('edit-rc-desc').value  = r.desc||'';
+  document.getElementById('edit-rc-valor').value = r.valor||'';
+  document.getElementById('edit-rc-data').value  = r.data||'';
+  document.getElementById('edit-rc-mes').value   = r.mes||'';
+  document.getElementById('edit-rc-forma').value = r.forma||'dinheiro';
+  document.getElementById('edit-rc-resp').value  = r.resp||'';
+  document.getElementById('edit-rc-obs').value   = r.obs||'';
+  abrirModal('modal-editar-receita');
+}
+
+function salvarEdicaoReceita() {
+  exigirSenha(_salvarEdicaoReceita);
+}
+function _salvarEdicaoReceita() {
+  const id    = document.getElementById('edit-rc-id').value;
+  const desc  = document.getElementById('edit-rc-desc').value.trim();
+  const valor = document.getElementById('edit-rc-valor').value;
+  const data  = document.getElementById('edit-rc-data').value;
+  if(!desc||!valor||!data) { toast('⚠️ Preencha descrição, valor e data!'); return; }
+  const lista = DB.get('receitas');
+  const r = lista.find(x=>x.id===id); if(!r) return;
+  r.tipo  = document.getElementById('edit-rc-tipo').value;
+  r.desc  = desc; r.valor = valor; r.data = data;
+  r.mes   = document.getElementById('edit-rc-mes').value;
+  r.forma = document.getElementById('edit-rc-forma').value;
+  r.resp  = document.getElementById('edit-rc-resp').value.trim();
+  r.obs   = document.getElementById('edit-rc-obs').value.trim();
+  DB.set('receitas', lista);
+  fecharModal('modal-editar-receita');
+  renderReceitas(); renderDash();
+  toast('✅ Entrada atualizada!');
+}
+
+// ── INIT ─────────────────────────────────────────────────
+(function(){
+  // Data no topbar
+  const d = new Date();
+  document.getElementById('topbar-data').textContent =
+    d.toLocaleDateString('pt-BR', {weekday:'short', day:'2-digit', month:'short'});
+
+  // Datas default nos modais
+  const h = new Date().toISOString().split('T')[0];
+  ['ag-data','li-data','re-data','ta-prazo','ma-prazo','dz-data','rc-data'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value = h;
+  });
+  const dzMesEl = document.getElementById('dz-mes');
+  if(dzMesEl) dzMesEl.value = h.substring(0,7);
+  const rcMesEl = document.getElementById('rc-mes');
+  if(rcMesEl) rcMesEl.value = h.substring(0,7);
+
+  renderDash();
+  atualizarBadges();
+})();
+</script>
+</body>
+</html>
