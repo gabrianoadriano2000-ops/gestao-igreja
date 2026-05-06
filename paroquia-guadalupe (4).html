@@ -20,7 +20,7 @@
   --ouro2:    #6b3f1a;
   --ouro3:    rgba(139,90,43,0.10);
   --branco:   #3b2410;
-  --cinza:    rgba(59,36,16,0.5);
+  --cinza:    #7a4f2e;
   --vermelho: #b03a2e;
   --verde:    #2e7d52;
   --azul:     #1a4a7a;
@@ -206,7 +206,7 @@ body::before {
 .rc-icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
 .rc-num  { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--ouro2); }
 .rc-label{ font-size: 0.72rem; color: var(--cinza); margin-top: 4px; }
-.rc-sub  { font-size: 0.68rem; color: rgba(201,158,60,0.6); margin-top: 2px; }
+.rc-sub  { font-size: 0.68rem; color: #8b6030; margin-top: 2px; }
 
 /* ── SEÇÃO ── */
 .secao {
@@ -303,10 +303,15 @@ body::before {
   border: 1px solid var(--borda);
   border-radius: 9px;
   padding: 10px 13px;
-  color: var(--branco);
+  color: #2a1a08;
   font-family: 'Outfit', sans-serif;
   font-size: 0.88rem;
   transition: border-color 0.2s;
+}
+
+.fg input::placeholder, .fg textarea::placeholder {
+  color: #a07850;
+  opacity: 1;
 }
 
 .fg input:focus, .fg select:focus, .fg textarea:focus {
@@ -360,7 +365,7 @@ body::before {
 .item-meta span { display: flex; align-items: center; gap: 4px; }
 
 .item-desc {
-  font-size: 0.8rem; color: rgba(245,237,216,0.55);
+  font-size: 0.8rem; color: #6b4520;
   margin-top: 6px; line-height: 1.5;
 }
 
@@ -370,7 +375,7 @@ body::before {
 
 .btn-icon {
   background: none; border: none;
-  color: rgba(59,36,16,0.4); font-size: 0.9rem;
+  color: rgba(59,36,16,0.6); font-size: 0.9rem;
   cursor: pointer; padding: 5px; border-radius: 7px;
   transition: all 0.2s;
 }
@@ -523,9 +528,11 @@ body::before {
 
 .add-nome-row input {
   flex: 1; background: #fff; border: 1px solid var(--borda);
-  border-radius: 8px; padding: 7px 11px; color: var(--branco);
+  border-radius: 8px; padding: 7px 11px; color: #2a1a08;
   font-family: 'Outfit', sans-serif; font-size: 0.82rem;
 }
+
+.add-nome-row input::placeholder { color: #a07850; opacity: 1; }
 
 .add-nome-row input:focus { outline: none; border-color: var(--ouro); }
 
@@ -803,7 +810,7 @@ body::before {
         <div style="display:flex;align-items:center;gap:6px">
           <label style="font-size:0.72rem;font-weight:600;color:var(--ouro);text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap">📆 Mês</label>
           <input type="month" id="filtro-mes-dizimo" onchange="renderDizimos()"
-            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:var(--branco);cursor:pointer">
+            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:#2a1a08;cursor:pointer">
           <button onclick="limparMesDizimo()" title="Ver todos os meses"
             style="background:none;border:1px solid var(--borda);border-radius:8px;padding:5px 9px;font-size:0.75rem;color:var(--cinza);cursor:pointer;transition:all .2s"
             onmouseover="this.style.borderColor='var(--ouro)';this.style.color='var(--ouro)'"
@@ -832,7 +839,7 @@ body::before {
         <div style="display:flex;align-items:center;gap:6px">
           <label style="font-size:0.72rem;font-weight:600;color:var(--ouro);text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap">📆 Mês</label>
           <input type="month" id="filtro-mes-receita" onchange="renderReceitas()"
-            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:var(--branco);cursor:pointer">
+            style="background:#fff;border:1px solid var(--borda);border-radius:8px;padding:6px 10px;font-family:'Outfit',sans-serif;font-size:0.82rem;color:#2a1a08;cursor:pointer">
           <button onclick="limparMesReceita()" title="Ver todos os meses"
             style="background:none;border:1px solid var(--borda);border-radius:8px;padding:5px 9px;font-size:0.75rem;color:var(--cinza);cursor:pointer;transition:all .2s"
             onmouseover="this.style.borderColor='var(--ouro)';this.style.color='var(--ouro)'"
@@ -1376,7 +1383,7 @@ body::before {
       <button class="modal-close" onclick="fecharModal('modal-senha-dizimo')">✕</button>
     </div>
     <div class="modal-body">
-      <p style="font-size:0.82rem;color:var(--cinza);margin-bottom:16px;line-height:1.5">
+      <p style="font-size:0.82rem;color:#7a4f2e;margin-bottom:16px;line-height:1.5">
         Esta área é protegida. Informe a senha para continuar.
       </p>
       <div class="fg">
@@ -1552,7 +1559,7 @@ function renderDash() {
     return `<div class="item-card">
       <div style="background:var(--ouro3);border:1px solid var(--borda);border-radius:10px;padding:8px 10px;text-align:center;flex-shrink:0;min-width:46px">
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ouro2);line-height:1">${dc.dia}</div>
-        <div style="font-size:0.6rem;color:var(--cinza);text-transform:uppercase">${dc.mes}</div>
+        <div style="font-size:0.6rem;color:#7a4f2e;text-transform:uppercase;font-weight:600">${dc.mes}</div>
       </div>
       <div class="item-body">
         <div class="item-titulo">${e.titulo} <span class="tag tag-${e.tipo||'evento'}">${e.tipo||'evento'}</span></div>
@@ -1990,8 +1997,8 @@ function renderCompras() {
           <div class="compra-check">${c.comprado?'✓':''}</div>
           <div class="compra-nome">
             ${c.nome}
-            ${c.obs?`<div style="font-size:0.72rem;color:var(--cinza);margin-top:2px">${c.obs}</div>`:''}
-            ${c.responsavel?`<div style="font-size:0.7rem;color:rgba(201,158,60,0.5);margin-top:1px">👤 ${c.responsavel}</div>`:''}
+            ${c.obs?`<div style="font-size:0.72rem;color:#6b4520;margin-top:2px">${c.obs}</div>`:''}
+            ${c.responsavel?`<div style="font-size:0.7rem;color:#8b5a2b;margin-top:1px">👤 ${c.responsavel}</div>`:''}
           </div>
           ${c.quantidade?`<span class="compra-qtd">${c.quantidade}</span>`:''}
           <button class="btn-acao btn-acao-azul" onclick="event.stopPropagation();editarCompra('${c.id}')">✏️ Editar</button>
@@ -2270,15 +2277,15 @@ function renderDizimos() {
   document.getElementById('resumo-dizimos').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:4px">
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
+        <div style="font-size:0.68rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ouro2)">R$${total.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Este mês</div>
+        <div style="font-size:0.68rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">Este mês</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--verde)">R$${totalMes.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.68rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Registros${mesFiltro?' (filtro)':''}</div>
+        <div style="font-size:0.68rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">Registros${mesFiltro?' (filtro)':''}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ouro2)">${base.length}</div>
       </div>
     </div>`;
@@ -2425,27 +2432,27 @@ function renderReceitas() {
   document.getElementById('resumo-receitas').innerHTML = `
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-bottom:4px">
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">${mesFiltro?'Total filtrado':'Total geral'}${labelMes}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ouro2)">R$${totalGeral.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Este mês</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">Este mês</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--verde)">R$${totalMes.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">🙏 Ofertas${mesFiltro?' (filtro)':''}</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">🙏 Ofertas${mesFiltro?' (filtro)':''}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--roxo)">R$${totOferta.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">❤️ Doações${mesFiltro?' (filtro)':''}</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">❤️ Doações${mesFiltro?' (filtro)':''}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--vermelho)">R$${totDoacao.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">🏠 Aluguéis${mesFiltro?' (filtro)':''}</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">🏠 Aluguéis${mesFiltro?' (filtro)':''}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--azul)">R$${totAluguel.toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
       </div>
       <div style="background:var(--bg2);border:1px solid var(--borda);border-radius:13px;padding:14px 16px">
-        <div style="font-size:0.65rem;color:var(--cinza);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px">Registros${mesFiltro?' (filtro)':''}</div>
+        <div style="font-size:0.65rem;color:#7a4f2e;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;font-weight:600">Registros${mesFiltro?' (filtro)':''}</div>
         <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ouro2)">${base.length}</div>
       </div>
     </div>`;
